@@ -1,9 +1,9 @@
 const { ApiError } = require('../utils/ApiError');
 
 /**
- * MÓDULO ASIGNADO A: Sebas Benavides (RF-06: Reportes y Consultas Consolidadas)
+ * MÓDULO ASIGNADO A: Feno / Yeferson (RF-06: Reportes y Consultas Consolidadas + Revisión Final)
  *
- * TODO (Sebas Benavides): Implementar consultas SQL consolidadas usando getDb():
+ * TODO (Feno / Yeferson): Implementar consultas SQL consolidadas usando getDb():
  * 1. getResumenGeneralAreas(): totales globales de hectáreas (sin preparar, preparadas, sembradas, disponibles).
  * 2. getAreasPorFinca(): distribución de áreas por finca + totales generales.
  * 3. getAreasPorLote(filters): distribución de áreas por lote (opcional ?fincaId=).
@@ -13,7 +13,7 @@ const { ApiError } = require('../utils/ApiError');
  */
 
 function notImplemented(feature) {
-  throw new ApiError(501, `Pendiente de implementar por Sebas Benavides: ${feature}`, 'NOT_IMPLEMENTED');
+  throw new ApiError(501, `Pendiente de implementar por Feno (Yeferson): ${feature}`, 'NOT_IMPLEMENTED');
 }
 
 module.exports = {

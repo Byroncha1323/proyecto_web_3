@@ -1,9 +1,9 @@
 # Diagrama Entidad-Relación (ERD)
 
-> **Responsable de completar y validar este entregable:** **Sebas Benavides** (junto con el módulo de Reportes).
+> **Responsable de completar y validar este entregable:** **Feno (Yeferson)** en la revisión final (junto con el módulo de Reportes).
 > **Base:** Ya existe el esquema SQL completo en `database/schema.sql`.
 
-## TODO (Sebas Benavides)
+## TODO (Feno / Yeferson)
 1. Generar el diagrama ER final a partir de las 7 tablas definidas en `database/schema.sql`:
    - `usuarios`
    - `fincas`

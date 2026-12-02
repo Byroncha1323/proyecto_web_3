@@ -9,7 +9,7 @@ router.use(authenticate);
 router.use(authorize('ADMIN', 'OPERADOR', 'CONSULTA'));
 
 /**
- * MÓDULO ASIGNADO A: Sebas Benavides (RF-06: Reportes y Consultas Consolidadas)
+ * MÓDULO ASIGNADO A: Feno / Yeferson (RF-06: Reportes y Consultas Consolidadas)
  */
 
 router.get(

@@ -8,7 +8,7 @@ const router = express.Router();
 router.use(authenticate);
 
 /**
- * MÓDULO ASIGNADO A: Feno (RF-02)
+ * MÓDULO ASIGNADO A: Sebas Benavides (RF-02)
  * Endpoints esperados:
  * - GET    /api/lotes
  * - POST   /api/lotes  (y POST /api/fincas/:id/lotes ya montado en fincas.routes.js)

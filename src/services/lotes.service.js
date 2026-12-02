@@ -1,9 +1,9 @@
 const { ApiError } = require('../utils/ApiError');
 
 /**
- * MÓDULO ASIGNADO A: Feno (RF-02: Administración de Lotes)
+ * MÓDULO ASIGNADO A: Sebas Benavides (RF-02: Administración de Lotes)
  *
- * TODO (Feno): Implementar la lógica de negocio usando getDb() de '../db/connection':
+ * TODO (Sebas Benavides): Implementar la lógica de negocio usando getDb() de '../db/connection':
  * 1. listLotes(filters): listar lotes activos (filtrar opcionalmente por ?fincaId= y ?estado=).
  * 2. getLoteOrThrow(id): consultar un lote por id (404 si no existe).
  * 3. createLote(payload):
@@ -17,7 +17,7 @@ const { ApiError } = require('../utils/ApiError');
  */
 
 function notImplemented(feature) {
-  throw new ApiError(501, `Pendiente de implementar por Feno: ${feature}`, 'NOT_IMPLEMENTED');
+  throw new ApiError(501, `Pendiente de implementar por Sebas Benavides: ${feature}`, 'NOT_IMPLEMENTED');
 }
 
 module.exports = {

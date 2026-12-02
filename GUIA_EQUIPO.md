@@ -16,19 +16,19 @@ Byron ya dejó montado y probado en `main`:
   - Rate Limiting por usuario o IP (`src/middlewares/rateLimiter.js`).
   - Manejo centralizado de errores (`src/middlewares/errorHandler.js`) y validadores (`src/utils/validators.js`).
 - Módulo completo de **Fincas (`RF-01`)**: `src/services/fincas.service.js` y `src/routes/fincas.routes.js`.
-- Esqueletos con `TODO` para cada compañero (los archivos ya están separados por módulo para **evitar conflictos** en `main`).
+- Esqueletos con `TODO` para cada compañero (archivos separados por módulo para **evitar conflictos** en `main`).
 - Base de Bruno (`bruno/01-Auth`, `bruno/02-Fincas`, `bruno/07-Seguridad`) y pruebas base (`tests/api.test.js`).
 
 ---
 
-## 2. Qué le Toca Hacer a Cada Compañero
+## 2. Orden de Trabajo y Qué le Toca Hacer a Cada Compañero
 
 > **Importante para la Defensa (50 pts):** Cada integrante debe entender y defender el módulo que programó, sus validaciones, sus pruebas y su colección en Bruno.
 
-### 1) Byron (Ya completado)
+### 1) Byron (Ya completado y subido)
 - Arquitectura base, Base de Datos, Autenticación JWT, Autorización RBAC, Rate Limiting y **Módulo Fincas (`RF-01`)**.
 
-### 2) Yeferson ("Feno") — Módulo de Lotes (`RF-02`)
+### 2) Sebas Benavides — Módulo de Lotes (`RF-02`)
 - **Archivos a editar:**
   - `src/services/lotes.service.js`
   - `src/routes/lotes.routes.js`
@@ -71,19 +71,24 @@ Byron ya dejó montado y probado en `main`:
   3. Cambio de etapa (`PATCH /api/unidades-productivas/:id/etapa`) dentro de una transacción (`runInTransaction`) que cierre la etapa anterior en `historial_etapas` (`fecha_fin`, `estado_registro = 'FINALIZADA'`) y abra la nueva (`estado_registro = 'ACTIVA'`, `registrado_por`).
   4. Consulta de etapa actual e historial (`GET /api/unidades-productivas/:id/historial`).
 
-### 5) Sebas Benavides — Reportes Consolidados (`RF-06`), Diagrama ER y Documentación Final
+### 5) Feno (Yeferson) — ÚLTIMO: Reportes Consolidados (`RF-06`), Revisión Integral, Diagrama ER y Cierre
 - **Archivos a editar:**
   - `src/services/reportes.service.js` y `src/routes/reportes.routes.js`
   - `docs/diagrama_er.md`
   - `docs/DOCUMENTACION_ENDPOINTS.md`
   - `docs/DOCUMENTO_TECNICO.md`
+  - `package.json` (actualizar script `"test": "node --test tests/*.test.js"` cuando todos hayan subido sus pruebas)
 - **Archivos nuevos que debe crear:**
   - `bruno/06-Reportes/*.bru` (peticiones para `/api/reportes/areas-por-finca`, `/api/reportes/areas-por-lote`, `/api/reportes/areas-por-seccion`, `/api/reportes/resumen-general`, `/api/reportes/produccion-por-etapa`).
   - `tests/reportes.test.js`.
 - **Qué tiene que hacer:**
-  1. Implementar los 5 endpoints de reportes consolidados (`RF-06`), garantizando totales exactos en hectáreas y que en `/produccion-por-etapa` solo aparezcan secciones con `area_sembrada_ha > 0`.
-  2. Completar el Diagrama Entidad-Relación en `docs/diagrama_er.md` (y opcionalmente imagen exportada de dbdiagram.io).
-  3. Consolidar `docs/DOCUMENTACION_ENDPOINTS.md` y `docs/DOCUMENTO_TECNICO.md` revisando que todos los entregables estén completos antes de la entrega final.
+  1. Implementar los 5 endpoints de reportes consolidados (`RF-06`), garantizando totales exactos en hectáreas y que en `/produccion-por-etapa` solo aparezcan secciones activas con `area_sembrada_ha > 0`.
+  2. Completar el Diagrama Entidad-Relación en `docs/diagrama_er.md` a partir de `database/schema.sql`.
+  3. **Revisión final de calidad:**
+     - Verificar que no quede ningún endpoint devolviendo `501 NOT_IMPLEMENTED`.
+     - Ejecutar `npm run db:reset` y correr todas las pruebas (`node --test tests/*.test.js`).
+     - Ejecutar toda la colección completa en **Bruno** (`bruno/01` hasta `bruno/07`) comprobando que todos los endpoints, códigos HTTP y validaciones respondan bien.
+     - Revisar que `docs/DOCUMENTACION_ENDPOINTS.md` y `docs/DOCUMENTO_TECNICO.md` estén completos y sin `TODO` pendientes.
 
 ---
 

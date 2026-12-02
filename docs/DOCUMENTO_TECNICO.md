@@ -15,8 +15,8 @@
 
 ## 2. Decisiones y Reglas de Negocio por Completar por el Equipo
 
-> **TODO (Equipo / Consolidación final por Sebas Benavides):**
-- **Yeferson (Feno)**: Documentar validación de capacidad de lotes respecto al área de la finca (`RF-02`).
+> **TODO (Equipo / Consolidación y revisión final por Feno / Yeferson):**
+- **Sebas Benavides**: Documentar validación de capacidad de lotes respecto al área de la finca (`RF-02`).
 - **Dar Cambronero**: Documentar la distribución mutuamente excluyente de áreas (`sin_preparar`, `preparada`, `sembrada`, `disponible`) y cómo se evita la doble contabilidad (`RF-03` / `RF-04`).
 - **Fabricio Vega**: Documentar la regla de que las etapas solo aplican a secciones con área sembrada > 0, las subdivisiones en `unidades_productivas` y las transacciones de `historial_etapas` (`RF-05`).
-- **Sebas Benavides**: Documentar las consultas de consolidación y métricas de producción (`RF-06`).
+- **Feno (Yeferson)**: Documentar las consultas de consolidación, métricas de producción (`RF-06`) y revisar el documento completo.

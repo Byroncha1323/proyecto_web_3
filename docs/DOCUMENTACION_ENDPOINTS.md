@@ -29,7 +29,7 @@
 ## 2. Secciones por Documentar por Cada Compañero
 
 > **TODO:** Conforme cada integrante termine su módulo, debe documentar aquí ejemplos de `Request` y `Response` (con códigos `200`, `201`, `400`, `401`, `403`, `404`, `429`):
-- **Yeferson (Feno)**: Documentar `RF-02` (`/api/lotes`, `/api/fincas/:id/lotes`).
+- **Sebas Benavides**: Documentar `RF-02` (`/api/lotes`, `/api/fincas/:id/lotes`).
 - **Dar Cambronero**: Documentar `RF-03` y `RF-04` (`/api/secciones`, `/api/secciones/:id/areas`).
 - **Fabricio Vega**: Documentar `RF-05` (`/api/etapas-productivas`, `/api/unidades-productivas`).
-- **Sebas Benavides**: Documentar `RF-06` (`/api/reportes/*`) y consolidar la tabla final de endpoints.
+- **Feno (Yeferson)**: Documentar `RF-06` (`/api/reportes/*`) y consolidar/revisar la tabla final de endpoints.
