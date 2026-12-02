@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Pina Agro API - Web 3",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

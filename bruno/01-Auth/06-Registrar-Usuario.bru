@@ -1,0 +1,20 @@
+meta {
+  name: 06 Registrar Usuario (Admin)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/auth/register
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "nombre": "Feno Ramirez",
+    "email": "feno@pinaagro.cr",
+    "password": "Password123!",
+    "rol": "OPERADOR"
+  }
+}

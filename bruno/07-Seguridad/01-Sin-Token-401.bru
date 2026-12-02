@@ -1,0 +1,17 @@
+meta {
+  name: 01 Error 401 Sin Token
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/fincas
+  body: none
+  auth: none
+}
+
+tests {
+  test("Debe devolver 401 cuando no se envia token", function() {
+    expect(res.status).to.equal(401);
+  });
+}

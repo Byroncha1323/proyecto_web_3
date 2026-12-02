@@ -1,0 +1,20 @@
+meta {
+  name: 01 Registrar Finca
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/fincas
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "codigo": "FIN-003",
+    "nombre": "Finca Los Chiles",
+    "ubicacion": "Los Chiles, Alajuela, Costa Rica",
+    "area_total_ha": 65.5
+  }
+}

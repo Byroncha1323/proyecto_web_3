@@ -1,0 +1,31 @@
+meta {
+  name: 02 Login Admin
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "admin@pinaagro.cr",
+    "password": "Admin123!"
+  }
+}
+
+script:post-response {
+  if (res.status === 200 && res.body?.data?.token) {
+    bru.setEnvVar("token", res.body.data.token);
+  }
+}
+
+tests {
+  test("Login exitoso devuelve token JWT", function() {
+    expect(res.status).to.equal(200);
+    expect(res.body.data.token).to.be.a("string");
+  });
+}

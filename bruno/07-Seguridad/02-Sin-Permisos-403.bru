@@ -1,0 +1,30 @@
+meta {
+  name: 02 Error 403 Usuario Consulta Creando Finca
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/fincas
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenConsulta}}
+}
+
+body:json {
+  {
+    "codigo": "FIN-999",
+    "nombre": "Finca No Autorizada",
+    "ubicacion": "San Carlos",
+    "area_total_ha": 10
+  }
+}
+
+tests {
+  test("Debe devolver 403 cuando el rol no tiene permisos", function() {
+    expect(res.status).to.equal(403);
+  });
+}
