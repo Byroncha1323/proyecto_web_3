@@ -47,6 +47,24 @@ Todos los endpoints requieren cabecera `Authorization: Bearer <token>`.
 
 git add docs/DOCUMENTACION_ENDPOINTS.md
 git commit -m "docs(endpoints): documenta endpoints GET de consulta y resumen de lotes"
+
+@'
+
+#### Gestión y Mantenimiento de Lotes
+| Método | Endpoint | Roles permitidos | Descripción |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/lotes` | `ADMIN`, `OPERADOR` | Registra un nuevo lote enviando `finca_id`, `codigo`, `nombre` y `area_total_ha` en el body. |
+| `POST` | `/api/fincas/:id/lotes` | `ADMIN`, `OPERADOR` | Registra un nuevo lote asociado directamente a la finca `:id`. |
+| `PUT` / `PATCH` | `/api/lotes/:id` | `ADMIN`, `OPERADOR` | Actualiza los datos o el área de un lote validando límites de capacidad de finca y secciones. |
+| `DELETE` | `/api/lotes/:id` | `ADMIN` | Realiza el borrado lógico del lote cambiando su estado a `INACTIVO`. |
+
+**Ejemplo de payload (`POST /api/fincas/1/lotes`):**
+```json
+{
+  "codigo": "LOT-003",
+  "nombre": "Lote Este",
+  "area_total_ha": 15.5
+}
 - **Dar Cambronero**: Documentar `RF-03` y `RF-04` (`/api/secciones`, `/api/secciones/:id/areas`).
 - **Fabricio Vega**: Documentar `RF-05` (`/api/etapas-productivas`, `/api/unidades-productivas`).- **Fabricio Vega (`RF-05` — Etapas Productivas, Unidades Productivas e Historial)**:
 
