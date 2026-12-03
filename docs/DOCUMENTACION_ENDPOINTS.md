@@ -30,6 +30,23 @@
 
 > **TODO:** Conforme cada integrante termine su módulo, debe documentar aquí ejemplos de `Request` y `Response` (con códigos `200`, `201`, `400`, `401`, `403`, `404`, `429`):
 - **Sebas Benavides**: Documentar `RF-02` (`/api/lotes`, `/api/fincas/:id/lotes`).
+@'
+
+### Módulo de Lotes (`RF-02` — Responsable: Sebas Benavides)
+
+Todos los endpoints requieren cabecera `Authorization: Bearer <token>`.
+
+#### Consultas de Lotes
+| Método | Endpoint | Roles permitidos | Descripción |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/lotes` | `ADMIN`, `OPERADOR`, `CONSULTA` | Lista lotes activos. Soporta filtros opcionales `?fincaId=<id>` y `?estado=ACTIVO\|INACTIVO`. |
+| `GET` | `/api/lotes/:id` | `ADMIN`, `OPERADOR`, `CONSULTA` | Obtiene el detalle de un lote por su ID (`404` si no existe). |
+| `GET` | `/api/lotes/:id/secciones` | `ADMIN`, `OPERADOR`, `CONSULTA` | Devuelve las secciones activas asociadas al lote (`?incluirInactivas=true` opcional). |
+| `GET` | `/api/lotes/:id/resumen` | `ADMIN`, `OPERADOR`, `CONSULTA` | Retorna el resumen estructural del lote y la distribución de hectáreas (`sin_preparar`, `preparada`, `sembrada`, `disponible`). |
+'@ | Add-Content docs/DOCUMENTACION_ENDPOINTS.md -Encoding UTF8
+
+git add docs/DOCUMENTACION_ENDPOINTS.md
+git commit -m "docs(endpoints): documenta endpoints GET de consulta y resumen de lotes"
 - **Dar Cambronero**: Documentar `RF-03` y `RF-04` (`/api/secciones`, `/api/secciones/:id/areas`).
 - **Fabricio Vega**: Documentar `RF-05` (`/api/etapas-productivas`, `/api/unidades-productivas`).- **Fabricio Vega (`RF-05` — Etapas Productivas, Unidades Productivas e Historial)**:
 
