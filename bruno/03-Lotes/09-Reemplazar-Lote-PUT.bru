@@ -1,0 +1,20 @@
+meta {
+  name: 09 Reemplazar Lote PUT
+  type: http
+  seq: 9
+}
+
+put {
+  url: {{baseUrl}}/api/lotes/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "finca_id": 1,
+    "codigo": "LOT-001",
+    "nombre": "Lote Norte Completo",
+    "area_total_ha": 40
+  }
+}
