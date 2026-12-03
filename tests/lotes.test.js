@@ -231,4 +231,25 @@ describe('API Piña Agro - Módulo Administración de Lotes RF-02 (Sebas Benavid
     assert.equal(conflictRes.status, 400);
     assert.equal(conflictRes.body.error.code, 'AREA_CONFLICT');
   });
+  
+it('Permite crear lote directo vía POST /api/lotes y consultarlo por GET /api/lotes/:id', async () => {
+    const createRes = await request('/api/lotes', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${adminToken}` },
+      body: JSON.stringify({
+        finca_id: 2,
+        codigo: 'LOT-DIR-01',
+        nombre: 'Lote Directo Finca 2',
+        area_total_ha: 15
+      })
+    });
+    assert.equal(createRes.status, 201);
+    const createdId = createRes.body.data.id;
+
+    const getRes = await request(`/api/lotes/${createdId}`, {
+      headers: { Authorization: `Bearer ${consultaToken}` }
+    });
+    assert.equal(getRes.status, 200);
+    assert.equal(getRes.body.data.codigo, 'LOT-DIR-01');
+  });
 });
