@@ -231,7 +231,7 @@ describe('API Piña Agro - Módulo Administración de Lotes RF-02 (Sebas Benavid
     assert.equal(conflictRes.status, 400);
     assert.equal(conflictRes.body.error.code, 'AREA_CONFLICT');
   });
-  
+
 it('Permite crear lote directo vía POST /api/lotes y consultarlo por GET /api/lotes/:id', async () => {
     const createRes = await request('/api/lotes', {
       method: 'POST',
@@ -251,5 +251,30 @@ it('Permite crear lote directo vía POST /api/lotes y consultarlo por GET /api/l
     });
     assert.equal(getRes.status, 200);
     assert.equal(getRes.body.data.codigo, 'LOT-DIR-01');
+  });
+
+it('Rechaza area_total_ha <= 0 (400) y permite actualización completa con PUT /api/lotes/:id', async () => {
+    const invalidArea = await request('/api/lotes', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${adminToken}` },
+      body: JSON.stringify({
+        finca_id: 2,
+        codigo: 'LOT-INV',
+        nombre: 'Lote Area Cero',
+        area_total_ha: 0
+      })
+    });
+    assert.equal(invalidArea.status, 400);
+    assert.equal(invalidArea.body.error.code, 'VALIDATION_ERROR');
+
+    const putRes = await request('/api/lotes/1', {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${operadorToken}` },
+      body: JSON.stringify({
+        nombre: 'Lote Norte PUT'
+      })
+    });
+    assert.equal(putRes.status, 200);
+    assert.equal(putRes.body.data.nombre, 'Lote Norte PUT');
   });
 });
