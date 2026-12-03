@@ -206,7 +206,6 @@ describe('API PiÃ±a Agro - Parte Base, Seguridad y MÃ³dulo Fincas (Byron)', 
   it('Los mÃ³dulos pendientes de los compaÃ±eros devuelven 501 NOT_IMPLEMENTED sin romper el servidor', async () => {
     const endpoints = [
 
-      '/api/secciones',
       '/api/etapas-productivas',
       '/api/unidades-productivas',
       '/api/reportes/areas-por-finca'
