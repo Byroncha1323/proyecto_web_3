@@ -29,10 +29,10 @@
 ## 2. Secciones por Documentar por Cada Compañero
 
 > **TODO:** Conforme cada integrante termine su módulo, debe documentar aquí ejemplos de `Request` y `Response` (con códigos `200`, `201`, `400`, `401`, `403`, `404`, `429`):
-- **Sebas Benavides**: Documentar `RF-02` (`/api/lotes`, `/api/fincas/:id/lotes`).
-@'
 
-### Módulo de Lotes (`RF-02` — Responsable: Sebas Benavides)
+- **Sebas Benavides (`RF-02` — Administración de Lotes)**:
+
+### Módulo de Lotes (`/api/lotes`, `/api/fincas/:id/lotes`)
 
 Todos los endpoints requieren cabecera `Authorization: Bearer <token>`.
 
@@ -43,12 +43,6 @@ Todos los endpoints requieren cabecera `Authorization: Bearer <token>`.
 | `GET` | `/api/lotes/:id` | `ADMIN`, `OPERADOR`, `CONSULTA` | Obtiene el detalle de un lote por su ID (`404` si no existe). |
 | `GET` | `/api/lotes/:id/secciones` | `ADMIN`, `OPERADOR`, `CONSULTA` | Devuelve las secciones activas asociadas al lote (`?incluirInactivas=true` opcional). |
 | `GET` | `/api/lotes/:id/resumen` | `ADMIN`, `OPERADOR`, `CONSULTA` | Retorna el resumen estructural del lote y la distribución de hectáreas (`sin_preparar`, `preparada`, `sembrada`, `disponible`). |
-'@ | Add-Content docs/DOCUMENTACION_ENDPOINTS.md -Encoding UTF8
-
-git add docs/DOCUMENTACION_ENDPOINTS.md
-git commit -m "docs(endpoints): documenta endpoints GET de consulta y resumen de lotes"
-
-@'
 
 #### Gestión y Mantenimiento de Lotes
 | Método | Endpoint | Roles permitidos | Descripción |
@@ -65,8 +59,10 @@ git commit -m "docs(endpoints): documenta endpoints GET de consulta y resumen de
   "nombre": "Lote Este",
   "area_total_ha": 15.5
 }
+```
+
 - **Dar Cambronero**: Documentar `RF-03` y `RF-04` (`/api/secciones`, `/api/secciones/:id/areas`).
-- **Fabricio Vega**: Documentar `RF-05` (`/api/etapas-productivas`, `/api/unidades-productivas`).- **Fabricio Vega (`RF-05` — Etapas Productivas, Unidades Productivas e Historial)**:
+- **Fabricio Vega (`RF-05` — Etapas Productivas, Unidades Productivas e Historial)**:
 
 ### Catálogo de Etapas Productivas (`/api/etapas-productivas`)
 - `GET /api/etapas-productivas` (`ADMIN`, `OPERADOR`, `CONSULTA`) — Lista etapas ordenadas por `orden ASC` (`?estado=ACTIVA|INACTIVA`, `?incluirInactivas=true`).
@@ -156,4 +152,5 @@ git commit -m "docs(endpoints): documenta endpoints GET de consulta y resumen de
   }
 }
 ```
+
 - **Feno (Yeferson)**: Documentar `RF-06` (`/api/reportes/*`) y consolidar/revisar la tabla final de endpoints.
