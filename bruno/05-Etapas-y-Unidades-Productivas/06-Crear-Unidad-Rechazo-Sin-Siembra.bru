@@ -1,0 +1,22 @@
+meta {
+  name: 06 Crear Unidad - Rechazo Seccion Sin Siembra (400)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/unidades-productivas
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "seccion_id": 2,
+    "etapa_actual_id": 2,
+    "codigo": "UP-SEC2-ERR",
+    "area_sembrada_ha": 2.0,
+    "fecha_siembra": "2026-11-15",
+    "observaciones": "Debe fallar porque SEC-02 tiene area_sembrada_ha = 0"
+  }
+}
