@@ -1,10 +1,10 @@
-﻿const jwt = require('jsonwebtoken');
+const jwt = require('jsonwebtoken');
 const rl = require('express-rate-limit');
 const rateLimit = rl.rateLimit || rl;
 const ipKeyGenerator = typeof rl.ipKeyGenerator === 'function' ? rl.ipKeyGenerator : (ip) => String(ip || '127.0.0.1').replace(/^::ffff:/, '');
 
 /**
- * Extrae una clave Ãºnica por usuario autenticado (si hay JWT vÃ¡lido) o por IP del cliente.
+ * Extrae una clave única por usuario autenticado (si hay JWT válido) o por IP del cliente.
  * Esto cumple el requerimiento de limitar solicitudes por usuario o cliente.
  * @param {import('express').Request} req
  * @returns {string}
@@ -20,14 +20,14 @@ function resolveRateLimitKey(req) {
         return `user:${decoded.sub}`;
       }
     } catch {
-      // Si el token es invÃ¡lido, aplicamos el lÃ­mite por IP del cliente
+      // Si el token es inválido, aplicamos el límite por IP del cliente
     }
   }
   return `ip:${ipKeyGenerator(req.ip || req.socket?.remoteAddress || '127.0.0.1')}`;
 }
 
 /**
- * Crea limitadores configurables vÃ­a variables de entorno o parÃ¡metros (para pruebas).
+ * Crea limitadores configurables vía variables de entorno o parámetros (para pruebas).
  */
 function createRateLimiters(options = {}) {
   const windowMs = Number(options.windowMs ?? process.env.RATE_LIMIT_WINDOW_MS ?? 60_000);
@@ -45,7 +45,7 @@ function createRateLimiters(options = {}) {
         ok: false,
         error: {
           code: 'RATE_LIMIT_EXCEEDED',
-          message: 'LÃ­mite de solicitudes excedido. Intente nuevamente mÃ¡s tarde.'
+          message: 'Límite de solicitudes excedido. Intente nuevamente más tarde.'
         }
       });
     }
@@ -62,7 +62,7 @@ function createRateLimiters(options = {}) {
         ok: false,
         error: {
           code: 'AUTH_RATE_LIMIT_EXCEEDED',
-          message: 'Demasiados intentos de autenticaciÃ³n. Espere antes de volver a intentarlo.'
+          message: 'Demasiados intentos de autenticación. Espere antes de volver a intentarlo.'
         }
       });
     }

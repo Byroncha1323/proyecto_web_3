@@ -6,7 +6,7 @@ const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
 function requireIsoDate(value, fieldName) {
   const clean = requireNonEmptyString(value, fieldName);
-  if (!ISO_DATE_REGEX.test(clean) || Number.isNaN(Date.parse(`${clean}T00:00:00Z`))) {
+  if (!ISO_DATE_REGEX.test(clean) || Number.isNaN(Date.parse(`${clean}T00:00:00Z`)) || new Date(`${clean}T00:00:00Z`).toISOString().slice(0, 10) !== clean) {
     throw new ApiError(
       400,
       `El campo '${fieldName}' debe tener formato válido YYYY-MM-DD.`,
@@ -44,12 +44,14 @@ function formatUnidadRow(row) {
     lote: {
       id: row.lote_id,
       codigo: row.lote_codigo,
-      nombre: row.lote_nombre
+      nombre: row.lote_nombre,
+      estado: row.lote_estado
     },
     finca: {
       id: row.finca_id,
       codigo: row.finca_codigo,
-      nombre: row.finca_nombre
+      nombre: row.finca_nombre,
+      estado: row.finca_estado
     }
   };
 }
@@ -67,9 +69,11 @@ const BASE_UNIDAD_SELECT = `
     l.id AS lote_id,
     l.codigo AS lote_codigo,
     l.nombre AS lote_nombre,
+    l.estado AS lote_estado,
     f.id AS finca_id,
     f.codigo AS finca_codigo,
     f.nombre AS finca_nombre,
+    f.estado AS finca_estado,
     (
       SELECT h.fecha_inicio
       FROM historial_etapas h
@@ -95,7 +99,7 @@ function getUnidadOrThrow(id) {
 
 function listUnidades(filters = {}) {
   const db = getDb();
-  const conditions = ['s.area_sembrada_ha > 0'];
+  const conditions = ["s.area_sembrada_ha > 0", "s.estado = 'ACTIVA'", "l.estado = 'ACTIVO'", "f.estado = 'ACTIVA'"];
   const params = [];
 
   if (filters.seccionId !== undefined && filters.seccionId !== '') {
@@ -145,15 +149,15 @@ function createUnidadProductiva(payload, userId) {
 
   const db = getDb();
 
-  const seccion = db.prepare('SELECT * FROM secciones WHERE id = ?').get(seccionId);
+  const seccion = db.prepare('SELECT s.*, l.estado AS lote_estado, f.estado AS finca_estado FROM secciones s JOIN lotes l ON l.id = s.lote_id JOIN fincas f ON f.id = l.finca_id WHERE s.id = ?').get(seccionId);
   if (!seccion) {
     throw new ApiError(404, `No se encontró la sección con id ${seccionId}.`, 'SECCION_NOT_FOUND');
   }
 
-  if (seccion.estado !== 'ACTIVA') {
+  if (seccion.estado !== 'ACTIVA' || seccion.lote_estado !== 'ACTIVO' || seccion.finca_estado !== 'ACTIVA') {
     throw new ApiError(
       400,
-      `La sección '${seccion.codigo}' se encuentra INACTIVA y no admite unidades productivas.`,
+      `La sección '${seccion.codigo}' o su lote/finca está inactivo y no admite unidades productivas.`,
       'SECCION_INACTIVA'
     );
   }
@@ -233,10 +237,10 @@ function createUnidadProductiva(payload, userId) {
 function cambiarEtapaUnidad(unidadId, payload, userId) {
   const unidad = getUnidadOrThrow(unidadId);
 
-  if (unidad.estado !== 'ACTIVA') {
+  if (unidad.estado !== 'ACTIVA' || unidad.seccion.estado !== 'ACTIVA' || unidad.lote.estado !== 'ACTIVO' || unidad.finca.estado !== 'ACTIVA' || unidad.seccion.area_sembrada_ha <= 0) {
     throw new ApiError(
       400,
-      `La unidad productiva '${unidad.codigo}' no está ACTIVA (estado actual: ${unidad.estado}).`,
+      `La unidad productiva '${unidad.codigo}' o su sección/lote/finca no está activo o carece de área sembrada.`,
       'UNIDAD_INACTIVA'
     );
   }

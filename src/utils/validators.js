@@ -47,10 +47,10 @@ function requireNonEmptyString(value, fieldName) {
 function requireValidArea(value, fieldName, options = {}) {
   const { allowZero = false } = options;
   const num = Number(value);
-  if (value === null || value === undefined || value === '' || !Number.isFinite(num)) {
+  if (!['number', 'string'].includes(typeof value) || String(value).trim() === '' || !Number.isFinite(num)) {
     throw new ApiError(400, `El campo '${fieldName}' debe ser un número válido.`, 'VALIDATION_ERROR');
   }
-  if (allowZero ? num < 0 : num <= 0) {
+  if (allowZero ? num < 0 : Number(num.toFixed(4)) <= 0) {
     const rule = allowZero ? 'mayor o igual a 0' : 'mayor que 0';
     throw new ApiError(400, `El campo '${fieldName}' debe ser ${rule}.`, 'VALIDATION_ERROR');
   }

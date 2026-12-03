@@ -5,14 +5,14 @@
   "main": "src/server.js",
   "type": "commonjs",
   "engines": {
-    "node": ">=22.5.0"
+    "node": ">=22.13.0"
   },
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "db:init": "node src/db/cli-init.js",
     "db:reset": "node src/db/cli-init.js --reset",
-    "test": "node --test tests/api.test.js"
+    "test": "node --test tests/*.test.js"
   },
   "keywords": [
     "rest-api",

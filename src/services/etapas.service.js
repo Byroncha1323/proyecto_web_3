@@ -113,6 +113,13 @@ function updateEtapa(id, payload) {
     throw new ApiError(409, `Ya existe otra etapa productiva con el nombre '${nombre}'.`, 'DUPLICATE_NAME');
   }
 
+  if (estado === 'INACTIVA') {
+    const activeUnits = db.prepare("SELECT COUNT(*) AS total FROM unidades_productivas WHERE etapa_actual_id = ? AND estado = 'ACTIVA'").get(id).total;
+    if (activeUnits > 0) {
+      throw new ApiError(409, 'La etapa tiene unidades productivas activas asignadas.', 'ETAPA_IN_USE');
+    }
+  }
+
   db.prepare(
     `UPDATE etapas_productivas
      SET nombre = ?, descripcion = ?, orden = ?, duracion_estimada_dias = ?, estado = ?
@@ -177,6 +184,7 @@ function getSeccionesByEtapa(etapaId) {
        WHERE up.etapa_actual_id = ?
          AND up.estado = 'ACTIVA'
          AND s.estado = 'ACTIVA'
+         AND l.estado = 'ACTIVO' AND f.estado = 'ACTIVA'
          AND s.area_sembrada_ha > 0
        ORDER BY f.id ASC, l.id ASC, s.id ASC, up.id ASC`
     )

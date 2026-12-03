@@ -44,7 +44,8 @@ function getSeccionOrThrow(id) {
               l.estado AS lote_estado,
               f.id AS finca_id,
               f.codigo AS finca_codigo,
-              f.nombre AS finca_nombre
+              f.nombre AS finca_nombre,
+              f.estado AS finca_estado
        FROM secciones s
        INNER JOIN lotes l ON l.id = s.lote_id
        INNER JOIN fincas f ON f.id = l.finca_id
@@ -103,7 +104,7 @@ function listSecciones(filters = {}) {
         conditions.push('s.area_disponible_ha > 0');
         break;
       case 'en_produccion':
-        conditions.push("s.estado = 'ACTIVA' AND s.area_sembrada_ha > 0");
+        conditions.push("s.estado = 'ACTIVA' AND l.estado = 'ACTIVO' AND f.estado = 'ACTIVA' AND s.area_sembrada_ha > 0");
         break;
       default:
         throw new ApiError(
@@ -122,7 +123,8 @@ function listSecciones(filters = {}) {
               l.nombre AS lote_nombre,
               l.finca_id,
               f.codigo AS finca_codigo,
-              f.nombre AS finca_nombre
+              f.nombre AS finca_nombre,
+              f.estado AS finca_estado
        FROM secciones s
        INNER JOIN lotes l ON l.id = s.lote_id
        INNER JOIN fincas f ON f.id = l.finca_id
@@ -169,14 +171,14 @@ function createSeccion(payload) {
   const db = getDb();
 
   // 1. Validar que el lote exista y esté ACTIVO
-  const lote = db.prepare('SELECT * FROM lotes WHERE id = ?').get(loteId);
+  const lote = db.prepare('SELECT l.*, f.estado AS finca_estado FROM lotes l JOIN fincas f ON f.id = l.finca_id WHERE l.id = ?').get(loteId);
   if (!lote) {
     throw new ApiError(404, `No se encontró el lote con id ${loteId}.`, 'LOTE_NOT_FOUND');
   }
-  if (lote.estado !== 'ACTIVO') {
+  if (lote.estado !== 'ACTIVO' || lote.finca_estado !== 'ACTIVA') {
     throw new ApiError(
       400,
-      `No se pueden registrar secciones en el lote '${lote.codigo}' porque está INACTIVO.`,
+      `No se pueden registrar secciones en el lote '${lote.codigo}' porque el lote o su finca está inactivo.`,
       'LOTE_INACTIVE'
     );
   }
@@ -271,14 +273,14 @@ function updateSeccion(id, payload) {
   }
 
   // Validar lote destino
-  const lote = db.prepare('SELECT * FROM lotes WHERE id = ?').get(loteId);
+  const lote = db.prepare('SELECT l.*, f.estado AS finca_estado FROM lotes l JOIN fincas f ON f.id = l.finca_id WHERE l.id = ?').get(loteId);
   if (!lote) {
     throw new ApiError(404, `No se encontró el lote con id ${loteId}.`, 'LOTE_NOT_FOUND');
   }
-  if (estado === 'ACTIVA' && lote.estado !== 'ACTIVO') {
+  if (estado === 'ACTIVA' && (lote.estado !== 'ACTIVO' || lote.finca_estado !== 'ACTIVA')) {
     throw new ApiError(
       400,
-      `El lote '${lote.codigo}' está INACTIVO y no admite secciones activas.`,
+      `El lote '${lote.codigo}' o su finca está inactivo y no admite secciones activas.`,
       'LOTE_INACTIVE'
     );
   }
@@ -445,7 +447,7 @@ function getSeccionEtapaActual(id) {
   const seccion = getSeccionOrThrow(id);
   const db = getDb();
 
-  if (roundHa(seccion.area_sembrada_ha) <= 0) {
+  if (seccion.estado !== 'ACTIVA' || seccion.lote_estado !== 'ACTIVO' || seccion.finca_estado !== 'ACTIVA' || roundHa(seccion.area_sembrada_ha) <= 0) {
     return {
       seccion_id: seccion.id,
       codigo: seccion.codigo,
