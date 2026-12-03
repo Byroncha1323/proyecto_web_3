@@ -4,7 +4,9 @@ La API administra fincas, lotes, secciones, áreas y etapas del cultivo de piña
 
 ## Arquitectura y persistencia
 
-Se conserva la implementación existente con Node.js, Express y SQLite nativo (`node:sqlite`). `src/app.js` configura la aplicación; las rutas validan permisos y delegan las reglas de negocio a `src/services`. Los errores operacionales tienen formato JSON uniforme. Las consultas usan parámetros SQL.
+![Arquitectura en Capas y Pipeline de Seguridad](diagrama_arquitectura.svg)
+
+Se implementa una arquitectura modular en capas con Node.js, Express y SQLite nativo (`node:sqlite`). `src/app.js` configura la aplicación y los middlewares de seguridad; `src/routes` valida parámetros y permisos; `src/services` concentra las reglas de negocio, validaciones de capacidad y transacciones. Los errores operacionales devuelven un formato JSON uniforme y todas las consultas usan sentencias preparadas parametrizadas.
 
 Según la aclaración del docente, la referencia a JSON Server en el enunciado corresponde a la API y no debe utilizarse JSON Server. La solución utiliza Express para implementar los recursos, validaciones, transacciones, permisos e historial solicitados, con persistencia en SQLite. No requiere ejecutar un segundo servidor ni una base externa.
 
@@ -33,7 +35,26 @@ El estado de utilización se calcula con la distribución: un solo tipo positivo
 
 El catálogo contiene las nueve etapas de referencia y se administra por endpoints. Las unidades permiten superficies de una misma sección con distintas fechas de siembra y etapas. Para asociar una etapa se registra una unidad sobre área ya sembrada; si toda la sección tiene la misma etapa basta una unidad que abarque esa superficie. La suma de unidades activas no supera la superficie sembrada de la sección.
 
-Crear una unidad inserta su primer historial en una transacción. Cambiar de etapa cierra el registro vigente con fecha final y estado `FINALIZADA`, crea otro `ACTIVA` y actualiza la unidad dentro de una única transacción. Cualquier error revierte todas las operaciones. Las fechas tienen formato `YYYY-MM-DD`, deben existir en el calendario y el cambio no puede preceder al inicio vigente. Se registran observaciones, usuario y fechas. La sección permite consultar las etapas de todas sus unidades y su historial conjunto. Las etapas en uso por unidades activas no se pueden desactivar mediante DELETE ni PATCH/PUT.
+Crear una unidad inserta su primer historial en una transacción. Cambiar de etapa cierra el registro vigente con fecha final y estado `FINALIZADA`, crea otro `ACTIVA` y actualiza la unidad dentro de una única transacción (`BEGIN IMMEDIATE ... COMMIT`). Cualquier error revierte todas las operaciones. Las fechas tienen formato `YYYY-MM-DD`, deben existir en el calendario y el cambio no puede preceder al inicio vigente. Se registran observaciones, usuario y fechas. La sección permite consultar las etapas de todas sus unidades y su historial conjunto. Las etapas en uso por unidades activas no se pueden desactivar mediante DELETE ni PATCH/PUT.
+
+```mermaid
+sequenceDiagram
+    participant C as Cliente (ADMIN / OPERADOR)
+    participant R as unidades.routes.js
+    participant S as unidades.service.js
+    participant DB as SQLite (runInTransaction)
+
+    C->>R: PATCH /api/unidades-productivas/:id/etapa
+    R->>S: cambiarEtapaUnidad(id, payload, userId)
+    S->>DB: Validar jerarquía activa, etapa activa y rango de fechas
+    S->>DB: BEGIN IMMEDIATE
+    S->>DB: UPDATE historial_etapas SET estado_registro='FINALIZADA', fecha_fin=?
+    S->>DB: INSERT INTO historial_etapas (..., estado_registro='ACTIVA')
+    S->>DB: UPDATE unidades_productivas SET etapa_actual_id=?
+    S->>DB: COMMIT
+    S-->>R: Unidad actualizada con nueva etapa vigente
+    R-->>C: 200 OK { ok: true, data }
+```
 
 ## Reportes
 

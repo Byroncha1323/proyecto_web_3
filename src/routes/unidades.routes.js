@@ -7,9 +7,7 @@ const { asyncHandler, parsePositiveId } = require('../utils/validators');
 const router = express.Router();
 router.use(authenticate);
 
-/**
- * MÓDULO ASIGNADO A: Fabricio Vega (RF-05: Unidades Productivas e Historial)
- */
+// RF-05: Unidades Productivas e Historial
 
 router.get(
   '/',

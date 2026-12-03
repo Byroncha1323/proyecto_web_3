@@ -8,9 +8,7 @@ const router = express.Router();
 router.use(authenticate);
 router.use(authorize('ADMIN', 'OPERADOR', 'CONSULTA'));
 
-/**
- * MÓDULO ASIGNADO A: Feno / Yeferson (RF-06: Reportes y Consultas Consolidadas)
- */
+// RF-06: Reportes y Consultas Consolidadas
 
 router.get(
   '/resumen-general',

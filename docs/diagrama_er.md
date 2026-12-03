@@ -1,6 +1,12 @@
 # Diagrama entidad relación
 
-El esquema corresponde a las siete tablas de [database/schema.sql](../database/schema.sql). Los campos de área se expresan en hectáreas.
+El esquema corresponde a las siete tablas definidas en [database/schema.sql](../database/schema.sql). Todos los campos de superficie se expresan en hectáreas (`REAL`, redondeados a 4 decimales).
+
+## Vista gráfica (Crow's Foot)
+
+![Diagrama Entidad-Relación del Sistema Agrícola de Piña](diagrama_er.svg)
+
+## Definición en Mermaid (`erDiagram`)
 
 ```mermaid
 erDiagram

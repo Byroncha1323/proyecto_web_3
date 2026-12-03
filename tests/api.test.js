@@ -4,7 +4,7 @@ const { initializeDatabase } = require('../src/db/init');
 const { closeDb } = require('../src/db/connection');
 const { createApp } = require('../src/app');
 
-describe('API Piña Agro - Parte Base, Seguridad y Módulo Fincas (Byron)', () => {
+describe('Seguridad, Autenticación, Rate Limiting y Módulo Fincas (RF-01)', () => {
   let server;
   let baseUrl;
   let adminToken;

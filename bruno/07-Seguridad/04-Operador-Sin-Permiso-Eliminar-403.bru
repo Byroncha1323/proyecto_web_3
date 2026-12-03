@@ -1,0 +1,21 @@
+meta {
+  name: 04 Error 403 Operador Eliminando Finca
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/api/fincas/1
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenOperador}}
+}
+
+tests {
+  test("Debe devolver 403 cuando OPERADOR intenta eliminar una finca", function() {
+    expect(res.status).to.equal(403);
+  });
+}

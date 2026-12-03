@@ -1,0 +1,596 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 1090" width="1480" height="1090">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#CBD5E1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1480" height="1090" fill="#F8FAFC"/>
+  <rect width="1480" height="1090" fill="url(#dotGrid)" opacity="0.7"/>
+
+  <rect x="0" y="0" width="1480" height="74" fill="#0F172A"/>
+  <text x="45" y="34" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Diagrama Entidad-Relación (DER) — Sistema de Control Agrícola de Piña</text>
+  <text x="45" y="56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#94A3B8">Motor SQLite (node:sqlite) · 7 Tablas Relacionales · Integridad Referencial (PRAGMA foreign_keys = ON) · Notación Crow's Foot</text>
+
+  <rect x="1035" y="22" width="132" height="28" rx="6" fill="#0F766E"/>
+  <text x="1101" y="40" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FFFFFF">Estructura Física</text>
+  <rect x="1177" y="22" width="142" height="28" rx="6" fill="#1D4ED8"/>
+  <text x="1248" y="40" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FFFFFF">Producción y Etapas</text>
+  <rect x="1329" y="22" width="106" height="28" rx="6" fill="#4338CA"/>
+  <text x="1382" y="40" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FFFFFF">Seguridad</text>
+
+  <path d="M 445 195 L 535 195" fill="none" stroke="#334155" stroke-width="2"/>
+     <line x1="453" y1="188" x2="453" y2="202" stroke="#334155" stroke-width="2"/>
+<line x1="459" y1="188" x2="459" y2="202" stroke="#334155" stroke-width="2"/>
+     <line x1="521" y1="195" x2="535" y2="187" stroke="#334155" stroke-width="2"/>
+<line x1="521" y1="195" x2="535" y2="203" stroke="#334155" stroke-width="2"/>
+<circle cx="514" cy="195" r="4.5" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+     
+      <rect x="434.4" y="161" width="111.2" height="20" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+      <text x="490" y="175" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">contiene (1:N)</text>
+    
+<path d="M 935 195 L 1025 195" fill="none" stroke="#334155" stroke-width="2"/>
+     <line x1="943" y1="188" x2="943" y2="202" stroke="#334155" stroke-width="2"/>
+<line x1="949" y1="188" x2="949" y2="202" stroke="#334155" stroke-width="2"/>
+     <line x1="1011" y1="195" x2="1025" y2="187" stroke="#334155" stroke-width="2"/>
+<line x1="1011" y1="195" x2="1025" y2="203" stroke="#334155" stroke-width="2"/>
+<circle cx="1004" cy="195" r="4.5" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+     
+      <rect x="924.4" y="161" width="111.2" height="20" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+      <text x="980" y="175" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">contiene (1:N)</text>
+    
+<path d="M 1230 473 L 1230 595" fill="none" stroke="#334155" stroke-width="2"/>
+     <line x1="1223" y1="481" x2="1237" y2="481" stroke="#334155" stroke-width="2"/>
+<line x1="1223" y1="487" x2="1237" y2="487" stroke="#334155" stroke-width="2"/>
+     <line x1="1230" y1="581" x2="1222" y2="595" stroke="#334155" stroke-width="2"/>
+<line x1="1230" y1="581" x2="1238" y2="595" stroke="#334155" stroke-width="2"/>
+<circle cx="1230" cy="574" r="4.5" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+     
+      <rect x="1236" y="524" width="118" height="20" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+      <text x="1295" y="538" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">subdivide (1:N)</text>
+    
+<path d="M 1025 425 L 755 425 L 755 575" fill="none" stroke="#334155" stroke-width="2"/>
+     <line x1="1017" y1="418" x2="1017" y2="432" stroke="#334155" stroke-width="2"/>
+<line x1="1011" y1="418" x2="1011" y2="432" stroke="#334155" stroke-width="2"/>
+     <line x1="755" y1="561" x2="747" y2="575" stroke="#334155" stroke-width="2"/>
+<line x1="755" y1="561" x2="763" y2="575" stroke="#334155" stroke-width="2"/>
+<circle cx="755" cy="554" r="4.5" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+     
+      <rect x="824.4" y="415" width="111.2" height="20" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+      <text x="880" y="429" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">conserva (1:N)</text>
+    
+<path d="M 1025 685 L 935 685" fill="none" stroke="#334155" stroke-width="2"/>
+     <line x1="1017" y1="678" x2="1017" y2="692" stroke="#334155" stroke-width="2"/>
+<line x1="1011" y1="678" x2="1011" y2="692" stroke="#334155" stroke-width="2"/>
+     <line x1="949" y1="685" x2="935" y2="677" stroke="#334155" stroke-width="2"/>
+<line x1="949" y1="685" x2="935" y2="693" stroke="#334155" stroke-width="2"/>
+<circle cx="956" cy="685" r="4.5" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+     
+      <rect x="924.4" y="651" width="111.2" height="20" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+      <text x="980" y="665" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">registra (1:N)</text>
+    
+<path d="M 445 565 L 490 565 L 490 640 L 535 640" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="5,3"/>
+     <line x1="453" y1="558" x2="453" y2="572" stroke="#334155" stroke-width="2"/>
+<circle cx="462" cy="565" r="4.5" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+     <line x1="521" y1="640" x2="535" y2="632" stroke="#334155" stroke-width="2"/>
+<line x1="521" y1="640" x2="535" y2="648" stroke="#334155" stroke-width="2"/>
+<circle cx="514" cy="640" r="4.5" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+     
+      <rect x="434.4" y="592" width="111.2" height="20" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+      <text x="490" y="606" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">registrado_por</text>
+    
+<path d="M 445 775 L 535 775" fill="none" stroke="#334155" stroke-width="2"/>
+     <line x1="453" y1="768" x2="453" y2="782" stroke="#334155" stroke-width="2"/>
+<line x1="459" y1="768" x2="459" y2="782" stroke="#334155" stroke-width="2"/>
+     <line x1="521" y1="775" x2="535" y2="767" stroke="#334155" stroke-width="2"/>
+<line x1="521" y1="775" x2="535" y2="783" stroke="#334155" stroke-width="2"/>
+<circle cx="514" cy="775" r="4.5" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+     
+      <rect x="427.6" y="741" width="124.8" height="20" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+      <text x="490" y="755" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">identifica (1:N)</text>
+    
+<path d="M 445 895 L 490 895 L 490 934 L 1230 934 L 1230 885" fill="none" stroke="#334155" stroke-width="2"/>
+     <line x1="453" y1="888" x2="453" y2="902" stroke="#334155" stroke-width="2"/>
+<line x1="459" y1="888" x2="459" y2="902" stroke="#334155" stroke-width="2"/>
+     <line x1="1230" y1="899" x2="1222" y2="885" stroke="#334155" stroke-width="2"/>
+<line x1="1230" y1="899" x2="1238" y2="885" stroke="#334155" stroke-width="2"/>
+<circle cx="1230" cy="906" r="4.5" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+     
+      <rect x="790.8" y="924" width="138.39999999999998" height="20" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+      <text x="860" y="938" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">etapa_actual (1:N)</text>
+    
+  
+      <g filter="url(#cardShadow)">
+        <rect x="45" y="105" width="400" height="238" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <path d="M 45 115 Q 45 105 55 105 L 435 105 Q 445 105 445 115 L 445 153 L 45 153 Z" fill="#0F766E"/>
+        <text x="61" y="128" font-family="Consolas, 'Courier New', monospace" font-size="15" font-weight="700" fill="#FFFFFF">fincas</text>
+        <text x="61" y="145" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#E2E8F0">RF-01 · Fincas productoras de piña</text>
+        
+        
+        
+          <rect x="57" y="158" width="26" height="16" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+          <text x="70" y="169" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#92400E">PK</text>
+        
+        <text x="121" y="170" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#0F172A">id<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="433" y="170" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">INTEGER</text>
+      
+
+        <rect x="46" y="179" width="398" height="26" fill="#F8FAFC"/>
+        
+          <rect x="57" y="184" width="26" height="16" rx="4" fill="#F3E8FF" stroke="#A855F7" stroke-width="1"/>
+          <text x="70" y="195" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#6B21A8">UK</text>
+        
+        <text x="121" y="196" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">codigo<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="433" y="196" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT</text>
+      
+
+        
+        
+        <text x="121" y="222" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">nombre<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="433" y="222" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT</text>
+      
+
+        <rect x="46" y="231" width="398" height="26" fill="#F8FAFC"/>
+        
+        <text x="121" y="248" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">ubicacion<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="433" y="248" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT</text>
+      
+
+        
+        
+        <text x="121" y="274" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">area_total_ha<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="433" y="274" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">REAL (&gt; 0)</text>
+      
+
+        <rect x="46" y="283" width="398" height="26" fill="#F8FAFC"/>
+        
+        <text x="121" y="300" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">estado<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="433" y="300" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (ACTIVA | INACTIVA)</text>
+      
+
+        
+        
+        <text x="121" y="326" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">fecha_registro<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="433" y="326" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (datetime)</text>
+      
+      </g>
+    
+
+      <g filter="url(#cardShadow)">
+        <rect x="535" y="105" width="400" height="238" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <path d="M 535 115 Q 535 105 545 105 L 925 105 Q 935 105 935 115 L 935 153 L 535 153 Z" fill="#0F766E"/>
+        <text x="551" y="128" font-family="Consolas, 'Courier New', monospace" font-size="15" font-weight="700" fill="#FFFFFF">lotes</text>
+        <text x="551" y="145" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#E2E8F0">RF-02 · Divisiones físicas · UK(finca_id, codigo)</text>
+        
+        
+        
+          <rect x="547" y="158" width="26" height="16" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+          <text x="560" y="169" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#92400E">PK</text>
+        
+        <text x="611" y="170" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#0F172A">id<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="923" y="170" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">INTEGER</text>
+      
+
+        <rect x="536" y="179" width="398" height="26" fill="#F8FAFC"/>
+        
+          <rect x="547" y="184" width="26" height="16" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+          <text x="560" y="195" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E40AF">FK</text>
+        
+          <rect x="577" y="184" width="26" height="16" rx="4" fill="#F3E8FF" stroke="#A855F7" stroke-width="1"/>
+          <text x="590" y="195" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#6B21A8">UK</text>
+        
+        <text x="611" y="196" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">finca_id<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="923" y="196" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">INTEGER</text>
+      
+
+        
+        
+          <rect x="547" y="210" width="26" height="16" rx="4" fill="#F3E8FF" stroke="#A855F7" stroke-width="1"/>
+          <text x="560" y="221" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#6B21A8">UK</text>
+        
+        <text x="611" y="222" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">codigo<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="923" y="222" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT</text>
+      
+
+        <rect x="536" y="231" width="398" height="26" fill="#F8FAFC"/>
+        
+        <text x="611" y="248" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">nombre<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="923" y="248" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT</text>
+      
+
+        
+        
+        <text x="611" y="274" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">area_total_ha<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="923" y="274" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">REAL (&gt; 0)</text>
+      
+
+        <rect x="536" y="283" width="398" height="26" fill="#F8FAFC"/>
+        
+        <text x="611" y="300" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">estado<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="923" y="300" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (ACTIVO | INACTIVO)</text>
+      
+
+        
+        
+        <text x="611" y="326" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">fecha_registro<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="923" y="326" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (datetime)</text>
+      
+      </g>
+    
+
+      <g filter="url(#cardShadow)">
+        <rect x="1025" y="105" width="410" height="368" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <path d="M 1025 115 Q 1025 105 1035 105 L 1425 105 Q 1435 105 1435 115 L 1435 153 L 1025 153 Z" fill="#0F766E"/>
+        <text x="1041" y="128" font-family="Consolas, 'Courier New', monospace" font-size="15" font-weight="700" fill="#FFFFFF">secciones</text>
+        <text x="1041" y="145" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#E2E8F0">RF-03 / RF-04 · Áreas excluyentes · UK(lote_id, codigo)</text>
+        
+        
+        
+          <rect x="1037" y="158" width="26" height="16" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+          <text x="1050" y="169" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#92400E">PK</text>
+        
+        <text x="1101" y="170" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#0F172A">id<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="1423" y="170" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">INTEGER</text>
+      
+
+        <rect x="1026" y="179" width="408" height="26" fill="#F8FAFC"/>
+        
+          <rect x="1037" y="184" width="26" height="16" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+          <text x="1050" y="195" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E40AF">FK</text>
+        
+          <rect x="1067" y="184" width="26" height="16" rx="4" fill="#F3E8FF" stroke="#A855F7" stroke-width="1"/>
+          <text x="1080" y="195" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#6B21A8">UK</text>
+        
+        <text x="1101" y="196" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">lote_id<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="1423" y="196" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">INTEGER</text>
+      
+
+        
+        
+          <rect x="1037" y="210" width="26" height="16" rx="4" fill="#F3E8FF" stroke="#A855F7" stroke-width="1"/>
+          <text x="1050" y="221" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#6B21A8">UK</text>
+        
+        <text x="1101" y="222" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">codigo<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="1423" y="222" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT</text>
+      
+
+        <rect x="1026" y="231" width="408" height="26" fill="#F8FAFC"/>
+        
+        <text x="1101" y="248" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">nombre<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="1423" y="248" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT</text>
+      
+
+        
+        
+        <text x="1101" y="274" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">area_total_ha<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="1423" y="274" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">REAL (&gt; 0)</text>
+      
+
+        <rect x="1026" y="283" width="408" height="26" fill="#F8FAFC"/>
+        
+        <text x="1101" y="300" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">area_sin_preparar_ha<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="1423" y="300" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">REAL (&gt;= 0)</text>
+      
+
+        
+        
+        <text x="1101" y="326" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">area_preparada_ha<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="1423" y="326" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">REAL (&gt;= 0)</text>
+      
+
+        <rect x="1026" y="335" width="408" height="26" fill="#F8FAFC"/>
+        
+        <text x="1101" y="352" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">area_sembrada_ha<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="1423" y="352" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">REAL (&gt;= 0)</text>
+      
+
+        
+        
+        <text x="1101" y="378" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">area_disponible_ha<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="1423" y="378" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">REAL (&gt;= 0)</text>
+      
+
+        <rect x="1026" y="387" width="408" height="26" fill="#F8FAFC"/>
+        
+        <text x="1101" y="404" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">estado_utilizacion<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="1423" y="404" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (6 estados)</text>
+      
+
+        
+        
+        <text x="1101" y="430" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">estado<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="1423" y="430" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (ACTIVA | INACTIVA)</text>
+      
+
+        <rect x="1026" y="439" width="408" height="26" fill="#F8FAFC"/>
+        
+        <text x="1101" y="456" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">fecha_registro<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="1423" y="456" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (datetime)</text>
+      
+      </g>
+    
+
+      <g filter="url(#cardShadow)">
+        <rect x="45" y="395" width="400" height="238" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <path d="M 45 405 Q 45 395 55 395 L 435 395 Q 445 395 445 405 L 445 443 L 45 443 Z" fill="#4338CA"/>
+        <text x="61" y="418" font-family="Consolas, 'Courier New', monospace" font-size="15" font-weight="700" fill="#FFFFFF">usuarios</text>
+        <text x="61" y="435" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#E2E8F0">RNF · Autenticación JWT y roles RBAC</text>
+        
+        
+        
+          <rect x="57" y="448" width="26" height="16" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+          <text x="70" y="459" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#92400E">PK</text>
+        
+        <text x="121" y="460" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#0F172A">id<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="433" y="460" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">INTEGER</text>
+      
+
+        <rect x="46" y="469" width="398" height="26" fill="#F8FAFC"/>
+        
+        <text x="121" y="486" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">nombre<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="433" y="486" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT</text>
+      
+
+        
+        
+          <rect x="57" y="500" width="26" height="16" rx="4" fill="#F3E8FF" stroke="#A855F7" stroke-width="1"/>
+          <text x="70" y="511" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#6B21A8">UK</text>
+        
+        <text x="121" y="512" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">email<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="433" y="512" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT</text>
+      
+
+        <rect x="46" y="521" width="398" height="26" fill="#F8FAFC"/>
+        
+        <text x="121" y="538" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">password_hash<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="433" y="538" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (bcrypt)</text>
+      
+
+        
+        
+        <text x="121" y="564" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">rol<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="433" y="564" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (ADMIN|OPERADOR|CONSULTA)</text>
+      
+
+        <rect x="46" y="573" width="398" height="26" fill="#F8FAFC"/>
+        
+        <text x="121" y="590" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">activo<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="433" y="590" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">INTEGER (0 | 1)</text>
+      
+
+        
+        
+        <text x="121" y="616" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">fecha_registro<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="433" y="616" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (datetime)</text>
+      
+      </g>
+    
+
+      <g filter="url(#cardShadow)">
+        <rect x="45" y="685" width="400" height="238" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <path d="M 45 695 Q 45 685 55 685 L 435 685 Q 445 685 445 695 L 445 733 L 45 733 Z" fill="#1D4ED8"/>
+        <text x="61" y="708" font-family="Consolas, 'Courier New', monospace" font-size="15" font-weight="700" fill="#FFFFFF">etapas_productivas</text>
+        <text x="61" y="725" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#E2E8F0">RF-05 · Catálogo administrable de fases</text>
+        
+        
+        
+          <rect x="57" y="738" width="26" height="16" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+          <text x="70" y="749" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#92400E">PK</text>
+        
+        <text x="121" y="750" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#0F172A">id<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="433" y="750" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">INTEGER</text>
+      
+
+        <rect x="46" y="759" width="398" height="26" fill="#F8FAFC"/>
+        
+          <rect x="57" y="764" width="26" height="16" rx="4" fill="#F3E8FF" stroke="#A855F7" stroke-width="1"/>
+          <text x="70" y="775" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#6B21A8">UK</text>
+        
+        <text x="121" y="776" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">nombre<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="433" y="776" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT</text>
+      
+
+        
+        
+        <text x="121" y="802" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">descripcion<tspan fill="#DC2626" font-weight="700"></tspan></text>
+        <text x="433" y="802" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (NULL)</text>
+      
+
+        <rect x="46" y="811" width="398" height="26" fill="#F8FAFC"/>
+        
+        <text x="121" y="828" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">orden<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="433" y="828" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">INTEGER (&gt; 0)</text>
+      
+
+        
+        
+        <text x="121" y="854" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">duracion_estimada_dias<tspan fill="#DC2626" font-weight="700"></tspan></text>
+        <text x="433" y="854" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">INTEGER (&gt; 0 | NULL)</text>
+      
+
+        <rect x="46" y="863" width="398" height="26" fill="#F8FAFC"/>
+        
+        <text x="121" y="880" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">estado<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="433" y="880" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (ACTIVA | INACTIVA)</text>
+      
+
+        
+        
+        <text x="121" y="906" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">fecha_registro<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="433" y="906" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (datetime)</text>
+      
+      </g>
+    
+
+      <g filter="url(#cardShadow)">
+        <rect x="535" y="575" width="400" height="316" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <path d="M 535 585 Q 535 575 545 575 L 925 575 Q 935 575 935 585 L 935 623 L 535 623 Z" fill="#1D4ED8"/>
+        <text x="551" y="598" font-family="Consolas, 'Courier New', monospace" font-size="15" font-weight="700" fill="#FFFFFF">historial_etapas</text>
+        <text x="551" y="615" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#E2E8F0">RF-05 · Evolución histórica transaccional</text>
+        
+        
+        
+          <rect x="547" y="628" width="26" height="16" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+          <text x="560" y="639" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#92400E">PK</text>
+        
+        <text x="611" y="640" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#0F172A">id<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="923" y="640" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">INTEGER</text>
+      
+
+        <rect x="536" y="649" width="398" height="26" fill="#F8FAFC"/>
+        
+          <rect x="547" y="654" width="26" height="16" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+          <text x="560" y="665" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E40AF">FK</text>
+        
+        <text x="611" y="666" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">unidad_productiva_id<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="923" y="666" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">INTEGER</text>
+      
+
+        
+        
+          <rect x="547" y="680" width="26" height="16" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+          <text x="560" y="691" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E40AF">FK</text>
+        
+        <text x="611" y="692" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">seccion_id<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="923" y="692" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">INTEGER</text>
+      
+
+        <rect x="536" y="701" width="398" height="26" fill="#F8FAFC"/>
+        
+          <rect x="547" y="706" width="26" height="16" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+          <text x="560" y="717" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E40AF">FK</text>
+        
+        <text x="611" y="718" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">etapa_id<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="923" y="718" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">INTEGER</text>
+      
+
+        
+        
+        <text x="611" y="744" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">fecha_inicio<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="923" y="744" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (YYYY-MM-DD)</text>
+      
+
+        <rect x="536" y="753" width="398" height="26" fill="#F8FAFC"/>
+        
+        <text x="611" y="770" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">fecha_fin<tspan fill="#DC2626" font-weight="700"></tspan></text>
+        <text x="923" y="770" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (YYYY-MM-DD | NULL)</text>
+      
+
+        
+        
+        <text x="611" y="796" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">observaciones<tspan fill="#DC2626" font-weight="700"></tspan></text>
+        <text x="923" y="796" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (NULL)</text>
+      
+
+        <rect x="536" y="805" width="398" height="26" fill="#F8FAFC"/>
+        
+        <text x="611" y="822" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">estado_registro<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="923" y="822" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (ACTIVA | FINALIZADA)</text>
+      
+
+        
+        
+          <rect x="547" y="836" width="26" height="16" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+          <text x="560" y="847" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E40AF">FK</text>
+        
+        <text x="611" y="848" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">registrado_por<tspan fill="#DC2626" font-weight="700"></tspan></text>
+        <text x="923" y="848" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">INTEGER (NULL)</text>
+      
+
+        <rect x="536" y="857" width="398" height="26" fill="#F8FAFC"/>
+        
+        <text x="611" y="874" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">fecha_registro<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="923" y="874" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (datetime)</text>
+      
+      </g>
+    
+
+      <g filter="url(#cardShadow)">
+        <rect x="1025" y="595" width="410" height="290" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <path d="M 1025 605 Q 1025 595 1035 595 L 1425 595 Q 1435 595 1435 605 L 1435 643 L 1025 643 Z" fill="#1D4ED8"/>
+        <text x="1041" y="618" font-family="Consolas, 'Courier New', monospace" font-size="15" font-weight="700" fill="#FFFFFF">unidades_productivas</text>
+        <text x="1041" y="635" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#E2E8F0">RF-05 · Subdivisiones sembradas · UK(seccion_id, codigo)</text>
+        
+        
+        
+          <rect x="1037" y="648" width="26" height="16" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+          <text x="1050" y="659" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#92400E">PK</text>
+        
+        <text x="1101" y="660" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#0F172A">id<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="1423" y="660" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">INTEGER</text>
+      
+
+        <rect x="1026" y="669" width="408" height="26" fill="#F8FAFC"/>
+        
+          <rect x="1037" y="674" width="26" height="16" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+          <text x="1050" y="685" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E40AF">FK</text>
+        
+          <rect x="1067" y="674" width="26" height="16" rx="4" fill="#F3E8FF" stroke="#A855F7" stroke-width="1"/>
+          <text x="1080" y="685" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#6B21A8">UK</text>
+        
+        <text x="1101" y="686" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">seccion_id<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="1423" y="686" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">INTEGER</text>
+      
+
+        
+        
+          <rect x="1037" y="700" width="26" height="16" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+          <text x="1050" y="711" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E40AF">FK</text>
+        
+        <text x="1101" y="712" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">etapa_actual_id<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="1423" y="712" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">INTEGER</text>
+      
+
+        <rect x="1026" y="721" width="408" height="26" fill="#F8FAFC"/>
+        
+          <rect x="1037" y="726" width="26" height="16" rx="4" fill="#F3E8FF" stroke="#A855F7" stroke-width="1"/>
+          <text x="1050" y="737" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#6B21A8">UK</text>
+        
+        <text x="1101" y="738" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">codigo<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="1423" y="738" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT</text>
+      
+
+        
+        
+        <text x="1101" y="764" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">area_sembrada_ha<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="1423" y="764" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">REAL (&gt; 0)</text>
+      
+
+        <rect x="1026" y="773" width="408" height="26" fill="#F8FAFC"/>
+        
+        <text x="1101" y="790" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">fecha_siembra<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="1423" y="790" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (YYYY-MM-DD)</text>
+      
+
+        
+        
+        <text x="1101" y="816" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">observaciones<tspan fill="#DC2626" font-weight="700"></tspan></text>
+        <text x="1423" y="816" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (NULL)</text>
+      
+
+        <rect x="1026" y="825" width="408" height="26" fill="#F8FAFC"/>
+        
+        <text x="1101" y="842" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">estado<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="1423" y="842" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (ACTIVA|FINALIZADA|INACTIVA)</text>
+      
+
+        
+        
+        <text x="1101" y="868" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#0F172A">fecha_registro<tspan fill="#DC2626" font-weight="700">*</tspan></text>
+        <text x="1423" y="868" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#475569">TEXT (datetime)</text>
+      
+      </g>
+    
+
+  <g filter="url(#cardShadow)">
+    <rect x="45" y="972" width="1390" height="92" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="65" y="997" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Reglas de Integridad en Esquema (database/schema.sql) y Capa de Servicios:</text>
+    <text x="65" y="1019" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#334155">• PK = Clave Primaria Autoincremental   |   FK = Clave Foránea (ON DELETE RESTRICT; registrado_por usa ON DELETE SET NULL)   |   UK = Unicidad simple o compuesta   |   * = NOT NULL</text>
+    <text x="65" y="1038" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#334155">• Exclusión mutua de áreas en secciones: CHECK(ROUND(sin_preparar + preparada + sembrada + disponible, 4) &lt;= ROUND(area_total_ha, 4)) evitando doble contabilidad.</text>
+    <text x="65" y="1056" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#334155">• Coherencia jerárquica y productiva: ∑ lotes activos &lt;= finca · ∑ secciones activas &lt;= lote · ∑ unidades activas &lt;= area_sembrada_ha (&gt; 0) · Historial atómico (BEGIN IMMEDIATE).</text>
+  </g>
+</svg>

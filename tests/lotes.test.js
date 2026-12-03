@@ -4,7 +4,7 @@ const { initializeDatabase } = require('../src/db/init');
 const { closeDb } = require('../src/db/connection');
 const { createApp } = require('../src/app');
 
-describe('API Piña Agro - Módulo Administración de Lotes RF-02 (Sebas Benavides)', () => {
+describe('Módulo Administración de Lotes (RF-02)', () => {
   let server;
   let baseUrl;
   let adminToken;
@@ -232,7 +232,7 @@ describe('API Piña Agro - Módulo Administración de Lotes RF-02 (Sebas Benavid
     assert.equal(conflictRes.body.error.code, 'AREA_CONFLICT');
   });
 
-it('Permite crear lote directo vía POST /api/lotes y consultarlo por GET /api/lotes/:id', async () => {
+  it('Permite crear lote directo vía POST /api/lotes y consultarlo por GET /api/lotes/:id', async () => {
     const createRes = await request('/api/lotes', {
       method: 'POST',
       headers: { Authorization: `Bearer ${adminToken}` },
@@ -253,7 +253,7 @@ it('Permite crear lote directo vía POST /api/lotes y consultarlo por GET /api/l
     assert.equal(getRes.body.data.codigo, 'LOT-DIR-01');
   });
 
-it('Rechaza area_total_ha <= 0 (400) y permite actualización completa con PUT /api/lotes/:id', async () => {
+  it('Rechaza area_total_ha <= 0 (400) y permite actualización completa con PUT /api/lotes/:id', async () => {
     const invalidArea = await request('/api/lotes', {
       method: 'POST',
       headers: { Authorization: `Bearer ${adminToken}` },

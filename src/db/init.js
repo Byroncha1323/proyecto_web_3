@@ -19,7 +19,7 @@ function seedDefaultUsers(db) {
 
   const users = [
     {
-      nombre: 'Administrador General (Byron)',
+      nombre: 'Administrador General',
       email: 'admin@pinaagro.cr',
       password: 'Admin123!',
       rol: 'ADMIN'

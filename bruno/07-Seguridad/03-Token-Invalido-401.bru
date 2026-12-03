@@ -1,0 +1,21 @@
+meta {
+  name: 03 Error 401 Token Invalido
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/fincas
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: token.jwt.invalido
+}
+
+tests {
+  test("Debe devolver 401 cuando el token JWT es invalido", function() {
+    expect(res.status).to.equal(401);
+  });
+}

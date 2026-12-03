@@ -151,10 +151,10 @@ Si aparece `401`, verificar token o repetir login. `403` indica falta de permiso
 | RF-06 Reportes | `src/routes/reportes.routes.js`, `src/services/reportes.service.js` |
 | Tokens, permisos y límites | `src/routes/auth.routes.js`, `src/middlewares` |
 | Creación de base de datos | [schema.sql](database/schema.sql), [seed.sql](database/seed.sql), `src/db` |
-| Diagrama entidad relación | [diagrama_er.md](docs/diagrama_er.md) |
+| Diagrama entidad relación | [diagrama_er.md](docs/diagrama_er.md), [diagrama_er.svg](docs/diagrama_er.svg) |
 | Documentación de endpoints | [DOCUMENTACION_ENDPOINTS.md](docs/DOCUMENTACION_ENDPOINTS.md) |
 | Colección de solicitudes | [bruno](bruno) |
-| Decisiones y reglas de negocio | [DOCUMENTO_TECNICO.md](docs/DOCUMENTO_TECNICO.md) |
+| Decisiones, arquitectura y reglas de negocio | [DOCUMENTO_TECNICO.md](docs/DOCUMENTO_TECNICO.md), [diagrama_arquitectura.svg](docs/diagrama_arquitectura.svg) |
 | Pruebas de calidad | `tests/*.test.js` |
 
 La defensa indicada en la evaluación corresponde a la presentación del estudiante. El documento técnico y el flujo anterior sirven para preparar la explicación del proyecto.

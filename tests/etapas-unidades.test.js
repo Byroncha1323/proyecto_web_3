@@ -4,7 +4,7 @@ const { initializeDatabase } = require('../src/db/init');
 const { getDb, closeDb } = require('../src/db/connection');
 const { createApp } = require('../src/app');
 
-describe('API Piña Agro - RF-05: Etapas Productivas, Unidades Productivas e Historial (Fabricio)', () => {
+describe('Módulo Etapas Productivas, Unidades Productivas e Historial (RF-05)', () => {
   let server;
   let baseUrl;
   let adminToken;
