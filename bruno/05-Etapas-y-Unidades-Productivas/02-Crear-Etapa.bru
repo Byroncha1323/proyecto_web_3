@@ -18,3 +18,13 @@ body:json {
     "duracion_estimada_dias": 12
   }
 }
+
+script:post-response {
+  if (res.status === 201) bru.setEnvVar("etapaId", res.body.data.id);
+}
+
+tests {
+  test("Respuesta HTTP 201", function() {
+    expect(res.status).to.equal(201);
+  });
+}

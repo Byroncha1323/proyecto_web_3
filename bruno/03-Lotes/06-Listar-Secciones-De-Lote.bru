@@ -1,4 +1,4 @@
-﻿meta {
+meta {
   name: 06 Listar Secciones de Lote
   type: http
   seq: 6
@@ -8,4 +8,10 @@ get {
   url: {{baseUrl}}/api/lotes/1/secciones
   body: none
   auth: inherit
+}
+
+tests {
+  test("Respuesta HTTP 200", function() {
+    expect(res.status).to.equal(200);
+  });
 }

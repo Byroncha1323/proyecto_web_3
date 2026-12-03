@@ -19,6 +19,12 @@ body:json {
 
 script:post-response {
   if (res.status === 200 && res.body?.data?.token) {
-    bru.setEnvVar("token", res.body.data.token);
+    bru.setEnvVar("tokenOperador", res.body.data.token);
   }
+}
+
+tests {
+  test("Respuesta HTTP 200", function() {
+    expect(res.status).to.equal(200);
+  });
 }

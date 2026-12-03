@@ -1,0 +1,17 @@
+meta {
+  name: 04 Areas Por Seccion
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/reportes/areas-por-seccion?fincaId=1&loteId=1
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("Respuesta HTTP 200", function() {
+    expect(res.status).to.equal(200);
+  });
+}

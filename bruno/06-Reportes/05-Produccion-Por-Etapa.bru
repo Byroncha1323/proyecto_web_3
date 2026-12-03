@@ -1,0 +1,17 @@
+meta {
+  name: 05 Produccion Por Etapa
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/reportes/produccion-por-etapa
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("Respuesta HTTP 200", function() {
+    expect(res.status).to.equal(200);
+  });
+}

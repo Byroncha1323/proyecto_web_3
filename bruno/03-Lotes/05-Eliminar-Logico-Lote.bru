@@ -1,11 +1,17 @@
-﻿meta {
+meta {
   name: 05 Eliminar Logico Lote
   type: http
   seq: 5
 }
 
 delete {
-  url: {{baseUrl}}/api/lotes/1
+  url: {{baseUrl}}/api/lotes/{{loteId}}
   body: none
   auth: inherit
+}
+
+tests {
+  test("Respuesta HTTP 200", function() {
+    expect(res.status).to.equal(200);
+  });
 }

@@ -1,4 +1,4 @@
-﻿meta {
+meta {
   name: 01 Registrar Lote en Finca
   type: http
   seq: 1
@@ -16,4 +16,14 @@ body:json {
     "nombre": "Lote Este",
     "area_total_ha": 15.5
   }
+}
+
+script:post-response {
+  if (res.status === 201) bru.setEnvVar("loteId", res.body.data.id);
+}
+
+tests {
+  test("Respuesta HTTP 201", function() {
+    expect(res.status).to.equal(201);
+  });
 }

@@ -1,0 +1,24 @@
+meta {
+  name: 09 Distribuir Siembra Para Unidad
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{baseUrl}}/api/secciones/4/areas
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "area_sembrada_ha": 6,
+    "area_disponible_ha": 19
+  }
+}
+
+tests {
+  test("Respuesta HTTP 200", function() {
+    expect(res.status).to.equal(200);
+  });
+}

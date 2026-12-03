@@ -18,3 +18,9 @@ body:json {
     "rol": "OPERADOR"
   }
 }
+
+tests {
+  test("Respuesta HTTP 201", function() {
+    expect(res.status).to.equal(201);
+  });
+}

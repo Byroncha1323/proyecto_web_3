@@ -1,4 +1,4 @@
-﻿meta {
+meta {
   name: 04 Actualizar Lote
   type: http
   seq: 4
@@ -14,4 +14,10 @@ body:json {
   {
     "nombre": "Lote Norte Actualizado"
   }
+}
+
+tests {
+  test("Respuesta HTTP 200", function() {
+    expect(res.status).to.equal(200);
+  });
 }

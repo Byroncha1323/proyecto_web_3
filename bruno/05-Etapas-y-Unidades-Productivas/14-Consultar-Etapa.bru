@@ -1,0 +1,17 @@
+meta {
+  name: 14 Consultar Etapa
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/api/etapas-productivas/9
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("Respuesta HTTP 200", function() {
+    expect(res.status).to.equal(200);
+  });
+}

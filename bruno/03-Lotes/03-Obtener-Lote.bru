@@ -1,4 +1,4 @@
-﻿meta {
+meta {
   name: 03 Obtener Lote
   type: http
   seq: 3
@@ -8,4 +8,10 @@ get {
   url: {{baseUrl}}/api/lotes/1
   body: none
   auth: inherit
+}
+
+tests {
+  test("Respuesta HTTP 200", function() {
+    expect(res.status).to.equal(200);
+  });
 }

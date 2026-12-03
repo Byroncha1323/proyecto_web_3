@@ -17,3 +17,9 @@ body:json {
     "observaciones": "Aplicación de inducción floral completada"
   }
 }
+
+tests {
+  test("Respuesta HTTP 200", function() {
+    expect(res.status).to.equal(200);
+  });
+}

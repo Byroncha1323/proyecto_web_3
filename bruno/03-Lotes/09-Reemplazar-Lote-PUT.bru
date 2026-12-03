@@ -18,3 +18,8 @@ body:json {
     "area_total_ha": 40
   }
 }
+tests {
+  test("Respuesta HTTP 200", function() {
+    expect(res.status).to.equal(200);
+  });
+}

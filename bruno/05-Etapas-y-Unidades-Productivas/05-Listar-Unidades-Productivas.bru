@@ -9,3 +9,9 @@ get {
   body: none
   auth: inherit
 }
+
+tests {
+  test("Respuesta HTTP 200", function() {
+    expect(res.status).to.equal(200);
+  });
+}

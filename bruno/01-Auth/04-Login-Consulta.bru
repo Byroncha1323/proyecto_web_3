@@ -22,3 +22,9 @@ script:post-response {
     bru.setEnvVar("tokenConsulta", res.body.data.token);
   }
 }
+
+tests {
+  test("Respuesta HTTP 200", function() {
+    expect(res.status).to.equal(200);
+  });
+}

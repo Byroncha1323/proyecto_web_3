@@ -15,3 +15,9 @@ body:json {
     "ubicacion": "Pital, San Carlos, Alajuela - Zona Norte"
   }
 }
+
+tests {
+  test("Respuesta HTTP 200", function() {
+    expect(res.status).to.equal(200);
+  });
+}
