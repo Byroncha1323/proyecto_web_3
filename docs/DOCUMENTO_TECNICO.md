@@ -16,7 +16,11 @@
 ## 2. Decisiones y Reglas de Negocio por Completar por el Equipo
 
 > **TODO (Equipo / Consolidación y revisión final por Feno / Yeferson):**
-- **Sebas Benavides**: Documentar validación de capacidad de lotes respecto al área de la finca (`RF-02`).
+- **Sebas Benavides (`RF-02` — Validación de Capacidad de Lotes vs. Finca y Secciones)**:
+  - **Existencia y estado activo de la finca (`FINCA_INACTIVE`)**: Todo lote nuevo o reactivado debe vincularse a una finca existente con `estado = 'ACTIVA'`. Si la finca no existe se responde `404 FINCA_NOT_FOUND`; si se encuentra `INACTIVA` se rechaza con `400 FINCA_INACTIVE`.
+  - **Unicidad de código por finca (`DUPLICATE_CODE`)**: El par `(finca_id, codigo)` se normaliza a mayúsculas y debe ser único dentro de la misma finca. Cualquier duplicado en creación o edición retorna `409 DUPLICATE_CODE`.
+  - **Control de capacidad máxima de la finca (`AREA_CAPACITY_EXCEEDED`)**: Antes de insertar o actualizar un lote con `estado = 'ACTIVO'`, el servicio `lotes.service.js` suma `area_total_ha` de todos los lotes activos de esa finca (excluyendo el lote actual en caso de edición) y valida que `area_usada + nueva_area <= finca.area_total_ha` (redondeado a 4 decimales mediante `roundHa`), rechazando excesos con `400 AREA_CAPACITY_EXCEEDED`.
+  - **Integridad descendente con secciones activas (`AREA_CONFLICT`)**: Al modificar `area_total_ha` mediante `PUT/PATCH /api/lotes/:id`, el nuevo valor no puede ser inferior a la suma de `area_total_ha` de las secciones con `estado = 'ACTIVA'` pertenecientes a ese lote (`400 AREA_CONFLICT`), además de exponer el balance consolidado en `GET /api/lotes/:id/resumen`.
 - **Dar Cambronero**: Documentar la distribución mutuamente excluyente de áreas (`sin_preparar`, `preparada`, `sembrada`, `disponible`) y cómo se evita la doble contabilidad (`RF-03` / `RF-04`).
 - **Fabricio Vega (`RF-05` — Reglas de Negocio de Etapas, Unidades Productivas e Historial Transaccional)**:
   - **Restricción estricta de área sembrada (`area_sembrada_ha > 0`)**: Las etapas productivas únicamente aplican sobre áreas efectivamente sembradas. Tanto al registrar unidades productivas (`POST /api/unidades-productivas`) como al listar unidades o consultar `GET /api/etapas-productivas/:id/secciones`, el sistema exige que la sección esté `ACTIVA` y posea `area_sembrada_ha > 0`, rechazando con `400 SECCION_SIN_AREA_SEMBRADA` cualquier intento sobre terrenos disponibles, sin preparar o únicamente preparados.
