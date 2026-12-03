@@ -29,3 +29,11 @@
     - Al crear una unidad productiva, dentro de una única transacción SQLite (`BEGIN IMMEDIATE ... COMMIT`) se inserta la fila en `unidades_productivas` y su primer registro en `historial_etapas` con `estado_registro = 'ACTIVA'`, `fecha_fin = NULL` y el `registrado_por` del token JWT.
     - Al ejecutar `PATCH /api/unidades-productivas/:id/etapa`, se valida coherencia cronológica (`fecha_cambio >= fecha_inicio` de la etapa vigente) y, dentro de una transacción atómica, se marca la etapa anterior como `FINALIZADA` asignando `fecha_fin = fecha_cambio`, se inserta el nuevo registro `ACTIVA` y se actualiza `etapa_actual_id`. Si cualquier paso falla, se ejecuta `ROLLBACK` automático para evitar estados inconsistentes entre la unidad y su historial.
 - **Feno (Yeferson)**: Documentar las consultas de consolidación, métricas de producción (`RF-06`) y revisar el documento completo.
+---
+
+## Reglas de Negocio: Secciones y Áreas Mutuamente Excluyentes (RF-03 y RF-04)
+
+- **No doble contabilidad (áreas mutuamente excluyentes):** Cada superficie física de una sección pertenece a una sola categoría (`area_sin_preparar_ha`, `area_preparada_ha`, `area_sembrada_ha` o `area_disponible_ha`). Todas deben ser `>= 0` y su suma redondeada a 4 decimales nunca puede superar `area_total_ha` de la sección.
+- **Capacidad del lote y lote activo:** Solo se admiten secciones activas en lotes existentes con `estado = 'ACTIVO'`, y la suma de `area_total_ha` de las secciones activas del lote no puede exceder `lote.area_total_ha`.
+- **Protección de unidades productivas activas y producción real:** `area_sembrada_ha` no puede reducirse por debajo de la suma de `area_sembrada_ha` de las `unidades_productivas` activas de la sección, y una sección sin área sembrada no se considera en producción.
+- **Estado de utilización automático:** Se calcula como `'INACTIVA'` si la sección está inactiva, el estado único si solo hay un área `> 0`, o `'MIXTA'` si coexisten dos o más áreas con valor positivo.

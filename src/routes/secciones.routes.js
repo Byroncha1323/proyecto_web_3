@@ -7,21 +7,6 @@ const { asyncHandler, parsePositiveId } = require('../utils/validators');
 const router = express.Router();
 router.use(authenticate);
 
-/**
- * MÓDULO ASIGNADO A: Dar Cambronero (RF-03 y RF-04)
- * Endpoints esperados:
- * - POST   /api/secciones
- * - GET    /api/secciones  (?loteId=, ?condicion=sembrada|preparada|sin_preparar|disponible)
- * - GET    /api/secciones/:id
- * - PUT    /api/secciones/:id  y  PATCH /api/secciones/:id
- * - DELETE /api/secciones/:id
- * - PATCH  /api/secciones/:id/areas
- * - GET    /api/secciones/:id/areas
- * - GET    /api/secciones/:id/areas/total | sin-preparar | preparada | sembrada | disponible
- * - GET    /api/secciones/:id/etapa-actual
- * - GET    /api/secciones/:id/historial-etapas
- */
-
 router.get(
   '/',
   authorize('ADMIN', 'OPERADOR', 'CONSULTA'),
@@ -80,6 +65,16 @@ router.delete(
   })
 );
 
+router.get(
+  '/:id/areas',
+  authorize('ADMIN', 'OPERADOR', 'CONSULTA'),
+  asyncHandler((req, res) => {
+    const id = parsePositiveId(req.params.id);
+    const data = seccionesService.getSeccionAreas(id);
+    res.json({ ok: true, data });
+  })
+);
+
 router.patch(
   '/:id/areas',
   authorize('ADMIN', 'OPERADOR'),
@@ -91,12 +86,92 @@ router.patch(
 );
 
 router.get(
-  '/:id/areas',
+  '/:id/areas/total',
   authorize('ADMIN', 'OPERADOR', 'CONSULTA'),
   asyncHandler((req, res) => {
     const id = parsePositiveId(req.params.id);
-    const data = seccionesService.getSeccionAreas(id);
-    res.json({ ok: true, data });
+    const areas = seccionesService.getSeccionAreas(id);
+    res.json({
+      ok: true,
+      data: {
+        seccion_id: areas.seccion_id,
+        codigo: areas.codigo,
+        tipo: 'total',
+        area_total_ha: areas.area_total_ha
+      }
+    });
+  })
+);
+
+router.get(
+  '/:id/areas/sin-preparar',
+  authorize('ADMIN', 'OPERADOR', 'CONSULTA'),
+  asyncHandler((req, res) => {
+    const id = parsePositiveId(req.params.id);
+    const areas = seccionesService.getSeccionAreas(id);
+    res.json({
+      ok: true,
+      data: {
+        seccion_id: areas.seccion_id,
+        codigo: areas.codigo,
+        tipo: 'sin_preparar',
+        area_sin_preparar_ha: areas.distribucion_ha.sin_preparar
+      }
+    });
+  })
+);
+
+router.get(
+  '/:id/areas/preparada',
+  authorize('ADMIN', 'OPERADOR', 'CONSULTA'),
+  asyncHandler((req, res) => {
+    const id = parsePositiveId(req.params.id);
+    const areas = seccionesService.getSeccionAreas(id);
+    res.json({
+      ok: true,
+      data: {
+        seccion_id: areas.seccion_id,
+        codigo: areas.codigo,
+        tipo: 'preparada',
+        area_preparada_ha: areas.distribucion_ha.preparada
+      }
+    });
+  })
+);
+
+router.get(
+  '/:id/areas/sembrada',
+  authorize('ADMIN', 'OPERADOR', 'CONSULTA'),
+  asyncHandler((req, res) => {
+    const id = parsePositiveId(req.params.id);
+    const areas = seccionesService.getSeccionAreas(id);
+    res.json({
+      ok: true,
+      data: {
+        seccion_id: areas.seccion_id,
+        codigo: areas.codigo,
+        tipo: 'sembrada',
+        area_sembrada_ha: areas.distribucion_ha.sembrada
+      }
+    });
+  })
+);
+
+router.get(
+  '/:id/areas/disponible',
+  authorize('ADMIN', 'OPERADOR', 'CONSULTA'),
+  asyncHandler((req, res) => {
+    const id = parsePositiveId(req.params.id);
+    const areas = seccionesService.getSeccionAreas(id);
+    res.json({
+      ok: true,
+      data: {
+        seccion_id: areas.seccion_id,
+        codigo: areas.codigo,
+        tipo: 'disponible',
+        area_disponible_ha: areas.distribucion_ha.disponible
+      }
+    });
   })
 );
 

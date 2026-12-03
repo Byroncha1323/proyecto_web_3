@@ -1,0 +1,22 @@
+meta {
+  name: 03 Obtener Sección por ID
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/secciones/1
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("Status 200 OK", function() {
+    expect(res.status).to.equal(200);
+    expect(res.body.ok).to.equal(true);
+  });
+}

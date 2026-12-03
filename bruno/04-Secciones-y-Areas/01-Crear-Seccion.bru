@@ -1,0 +1,31 @@
+meta {
+  name: 01 Crear Sección
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/secciones
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "lote_id": 1,
+    "codigo": "SEC-101",
+    "nombre": "Sección Norte A",
+    "area_total_ha": 3.5
+  }
+}
+
+tests {
+  test("Status 201 Created", function() {
+    expect(res.status).to.equal(201);
+    expect(res.body.ok).to.equal(true);
+  });
+}

@@ -1,0 +1,22 @@
+meta {
+  name: 13 Consultar Historial de Etapas de Sección
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/api/secciones/1/historial-etapas
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("Status 200 OK", function() {
+    expect(res.status).to.equal(200);
+    expect(res.body.ok).to.equal(true);
+  });
+}

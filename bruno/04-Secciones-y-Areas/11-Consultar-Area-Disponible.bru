@@ -1,0 +1,22 @@
+meta {
+  name: 11 Consultar Área Disponible
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/api/secciones/1/areas/disponible
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("Status 200 OK", function() {
+    expect(res.status).to.equal(200);
+    expect(res.body.ok).to.equal(true);
+  });
+}

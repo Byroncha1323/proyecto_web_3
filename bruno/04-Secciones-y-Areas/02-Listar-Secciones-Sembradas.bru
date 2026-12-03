@@ -1,0 +1,26 @@
+meta {
+  name: 02 Listar Secciones Sembradas
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/secciones?condicion=sembrada
+  body: none
+  auth: bearer
+}
+
+params:query {
+  condicion: sembrada
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("Status 200 OK", function() {
+    expect(res.status).to.equal(200);
+    expect(res.body.ok).to.equal(true);
+  });
+}

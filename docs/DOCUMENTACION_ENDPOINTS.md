@@ -154,3 +154,17 @@ Todos los endpoints requieren cabecera `Authorization: Bearer <token>`.
 ```
 
 - **Feno (Yeferson)**: Documentar `RF-06` (`/api/reportes/*`) y consolidar/revisar la tabla final de endpoints.
+---
+
+## Módulo: Secciones y Distribución de Áreas (RF-03 y RF-04)
+
+Todos los endpoints requieren autenticación Bearer JWT (`Authorization: Bearer <token>`).
+
+- `GET /api/secciones` (`ADMIN`, `OPERADOR`, `CONSULTA`): Lista secciones filtrando por `loteId`, `fincaId`, `condicion` (`sin_preparar`, `preparada`, `sembrada`, `disponible`, `en_produccion`) y `estado`.
+- `GET /api/secciones/:id` (`ADMIN`, `OPERADOR`, `CONSULTA`): Obtiene una sección por ID con datos de lote y finca (`404` si no existe).
+- `POST /api/secciones` (`ADMIN`, `OPERADOR`): Crea una sección validando que el lote exista y esté `ACTIVO`, que la suma de secciones activas no supere `lote.area_total_ha` y que las áreas iniciales no superen `area_total_ha`.
+- `PUT /api/secciones/:id` y `PATCH /api/secciones/:id` (`ADMIN`, `OPERADOR`): Actualiza datos y áreas validando capacidad del lote y unidades productivas activas.
+- `DELETE /api/secciones/:id` (`ADMIN`): Eliminación lógica (`estado = 'INACTIVA'`, `estado_utilizacion = 'INACTIVA'`).
+- `PATCH /api/secciones/:id/areas` (`ADMIN`, `OPERADOR`): Actualiza `area_sin_preparar_ha`, `area_preparada_ha`, `area_sembrada_ha` y `area_disponible_ha` garantizando `>= 0`, suma `<= area_total_ha`, sin doble contabilidad, `area_sembrada_ha >= suma(unidades_productivas activas)` y recalcula `estado_utilizacion`.
+- `GET /api/secciones/:id/areas` y subrutas `/total`, `/sin-preparar`, `/preparada`, `/sembrada`, `/disponible` (`ADMIN`, `OPERADOR`, `CONSULTA`): Consultan la distribución completa o cada área individual en hectáreas.
+- `GET /api/secciones/:id/etapa-actual` y `GET /api/secciones/:id/historial-etapas` (`ADMIN`, `OPERADOR`, `CONSULTA`): Consultan la etapa productiva vigente y el historial de etapas desde la sección.
