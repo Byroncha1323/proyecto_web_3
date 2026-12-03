@@ -1,0 +1,17 @@
+﻿meta {
+  name: 04 Actualizar Lote
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/api/lotes/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "nombre": "Lote Norte Actualizado"
+  }
+}

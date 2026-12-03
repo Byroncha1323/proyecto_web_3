@@ -1,10 +1,10 @@
-const { describe, it, before, after } = require('node:test');
+﻿const { describe, it, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const { initializeDatabase } = require('../src/db/init');
 const { closeDb } = require('../src/db/connection');
 const { createApp } = require('../src/app');
 
-describe('API Piña Agro - Parte Base, Seguridad y Módulo Fincas (Byron)', () => {
+describe('API PiÃ±a Agro - Parte Base, Seguridad y MÃ³dulo Fincas (Byron)', () => {
   let server;
   let baseUrl;
   let adminToken;
@@ -44,13 +44,13 @@ describe('API Piña Agro - Parte Base, Seguridad y Módulo Fincas (Byron)', () =
     return { status: res.status, headers: res.headers, body };
   }
 
-  it('GET /api/health responde 200 OK sin autenticación', async () => {
+  it('GET /api/health responde 200 OK sin autenticaciÃ³n', async () => {
     const res = await request('/api/health');
     assert.equal(res.status, 200);
     assert.equal(res.body.ok, true);
   });
 
-  it('Rechaza acceso sin token o con token inválido con 401 UNAUTHENTICATED', async () => {
+  it('Rechaza acceso sin token o con token invÃ¡lido con 401 UNAUTHENTICATED', async () => {
     const noToken = await request('/api/fincas');
     assert.equal(noToken.status, 401);
     assert.equal(noToken.body.error.code, 'UNAUTHENTICATED');
@@ -62,7 +62,7 @@ describe('API Piña Agro - Parte Base, Seguridad y Módulo Fincas (Byron)', () =
     assert.equal(badToken.body.error.code, 'INVALID_TOKEN');
   });
 
-  it('Autentica los 3 roles (ADMIN, OPERADOR, CONSULTA) y rechaza credenciales erróneas', async () => {
+  it('Autentica los 3 roles (ADMIN, OPERADOR, CONSULTA) y rechaza credenciales errÃ³neas', async () => {
     const badLogin = await request('/api/auth/login', {
       method: 'POST',
       body: JSON.stringify({ email: 'admin@pinaagro.cr', password: 'incorrecta' })
@@ -98,7 +98,7 @@ describe('API Piña Agro - Parte Base, Seguridad y Módulo Fincas (Byron)', () =
     assert.equal(me.body.data.rol, 'ADMIN');
   });
 
-  it('Diferencia autenticación (401) de autorización por roles (403)', async () => {
+  it('Diferencia autenticaciÃ³n (401) de autorizaciÃ³n por roles (403)', async () => {
     const consultaRead = await request('/api/fincas', {
       headers: { Authorization: `Bearer ${consultaToken}` }
     });
@@ -125,7 +125,7 @@ describe('API Piña Agro - Parte Base, Seguridad y Módulo Fincas (Byron)', () =
     assert.equal(operadorDelete.body.error.code, 'FORBIDDEN');
   });
 
-  it('RF-01: Administra fincas (crear, consultar, actualizar, validar área, lotes, resumen y borrado lógico)', async () => {
+  it('RF-01: Administra fincas (crear, consultar, actualizar, validar Ã¡rea, lotes, resumen y borrado lÃ³gico)', async () => {
     // 1. Listar fincas iniciales
     const listRes = await request('/api/fincas', {
       headers: { Authorization: `Bearer ${adminToken}` }
@@ -139,8 +139,8 @@ describe('API Piña Agro - Parte Base, Seguridad y Módulo Fincas (Byron)', () =
       headers: { Authorization: `Bearer ${adminToken}` },
       body: JSON.stringify({
         codigo: 'FIN-003',
-        nombre: 'Finca Sarapiquí',
-        ubicacion: 'Puerto Viejo, Sarapiquí',
+        nombre: 'Finca SarapiquÃ­',
+        ubicacion: 'Puerto Viejo, SarapiquÃ­',
         area_total_ha: 50
       })
     });
@@ -148,7 +148,7 @@ describe('API Piña Agro - Parte Base, Seguridad y Módulo Fincas (Byron)', () =
     const createdId = createRes.body.data.id;
     assert.equal(createRes.body.data.codigo, 'FIN-003');
 
-    // 3. Rechazar código duplicado
+    // 3. Rechazar cÃ³digo duplicado
     const dupRes = await request('/api/fincas', {
       method: 'POST',
       headers: { Authorization: `Bearer ${adminToken}` },
@@ -161,7 +161,7 @@ describe('API Piña Agro - Parte Base, Seguridad y Módulo Fincas (Byron)', () =
     });
     assert.equal(dupRes.status, 409);
 
-    // 4. Validar que no se pueda reducir área por debajo de los lotes activos (finca 1 tiene 75 ha en lotes)
+    // 4. Validar que no se pueda reducir Ã¡rea por debajo de los lotes activos (finca 1 tiene 75 ha en lotes)
     const conflictRes = await request('/api/fincas/1', {
       method: 'PATCH',
       headers: { Authorization: `Bearer ${adminToken}` },
@@ -184,7 +184,7 @@ describe('API Piña Agro - Parte Base, Seguridad y Módulo Fincas (Byron)', () =
     assert.equal(resumenRes.body.data.distribucion_areas_ha.sembrada, 18);
     assert.equal(resumenRes.body.data.distribucion_areas_ha.preparada, 9);
 
-    // 6. Eliminación lógica de la finca recién creada
+    // 6. EliminaciÃ³n lÃ³gica de la finca reciÃ©n creada
     const deleteRes = await request(`/api/fincas/${createdId}`, {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${adminToken}` }
@@ -203,9 +203,9 @@ describe('API Piña Agro - Parte Base, Seguridad y Módulo Fincas (Byron)', () =
     assert.equal(withInactive.body.total, 3);
   });
 
-  it('Los módulos pendientes de los compañeros devuelven 501 NOT_IMPLEMENTED sin romper el servidor', async () => {
+  it('Los mÃ³dulos pendientes de los compaÃ±eros devuelven 501 NOT_IMPLEMENTED sin romper el servidor', async () => {
     const endpoints = [
-      '/api/lotes',
+
       '/api/secciones',
       '/api/etapas-productivas',
       '/api/unidades-productivas',
@@ -220,7 +220,7 @@ describe('API Piña Agro - Parte Base, Seguridad y Módulo Fincas (Byron)', () =
     }
   });
 
-  it('Aplica API Rate Limiting por usuario/cliente devolviendo 429 al superar el límite', async () => {
+  it('Aplica API Rate Limiting por usuario/cliente devolviendo 429 al superar el lÃ­mite', async () => {
     const limitedApp = createApp({
       rateLimitOptions: { windowMs: 60_000, maxRequests: 2, authMaxRequests: 10 }
     });

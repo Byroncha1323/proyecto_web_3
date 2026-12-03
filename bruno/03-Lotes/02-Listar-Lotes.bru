@@ -1,0 +1,16 @@
+﻿meta {
+  name: 02 Listar Lotes
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/lotes?fincaId=1&estado=ACTIVO
+  body: none
+  auth: inherit
+}
+
+params:query {
+  fincaId: 1
+  estado: ACTIVO
+}

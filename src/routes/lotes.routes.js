@@ -7,18 +7,7 @@ const { asyncHandler, parsePositiveId } = require('../utils/validators');
 const router = express.Router();
 router.use(authenticate);
 
-/**
- * MÓDULO ASIGNADO A: Sebas Benavides (RF-02)
- * Endpoints esperados:
- * - GET    /api/lotes
- * - POST   /api/lotes  (y POST /api/fincas/:id/lotes ya montado en fincas.routes.js)
- * - GET    /api/lotes/:id
- * - PUT    /api/lotes/:id  y  PATCH /api/lotes/:id
- * - DELETE /api/lotes/:id
- * - GET    /api/lotes/:id/secciones
- * - GET    /api/lotes/:id/resumen  (y /areas)
- */
-
+// RF-02: Listar lotes con filtros opcionales (?fincaId= y ?estado=)
 router.get(
   '/',
   authorize('ADMIN', 'OPERADOR', 'CONSULTA'),
@@ -28,6 +17,7 @@ router.get(
   })
 );
 
+// RF-02: Crear lote (también disponible vía POST /api/fincas/:id/lotes)
 router.post(
   '/',
   authorize('ADMIN', 'OPERADOR'),
@@ -37,6 +27,7 @@ router.post(
   })
 );
 
+// RF-02: Consultar un lote por ID
 router.get(
   '/:id',
   authorize('ADMIN', 'OPERADOR', 'CONSULTA'),
@@ -47,6 +38,7 @@ router.get(
   })
 );
 
+// RF-02: Actualizar lote completo (PUT)
 router.put(
   '/:id',
   authorize('ADMIN', 'OPERADOR'),
@@ -57,6 +49,7 @@ router.put(
   })
 );
 
+// RF-02: Actualizar lote parcial (PATCH)
 router.patch(
   '/:id',
   authorize('ADMIN', 'OPERADOR'),
@@ -67,6 +60,7 @@ router.patch(
   })
 );
 
+// RF-02: Eliminación lógica de lote (solo ADMIN)
 router.delete(
   '/:id',
   authorize('ADMIN'),
@@ -77,6 +71,7 @@ router.delete(
   })
 );
 
+// RF-02: Consultar secciones activas asociadas al lote
 router.get(
   '/:id/secciones',
   authorize('ADMIN', 'OPERADOR', 'CONSULTA'),
@@ -87,8 +82,9 @@ router.get(
   })
 );
 
+// RF-02: Resumen de áreas del lote (/resumen y /areas)
 router.get(
-  '/:id/resumen',
+  ['/:id/resumen', '/:id/areas'],
   authorize('ADMIN', 'OPERADOR', 'CONSULTA'),
   asyncHandler((req, res) => {
     const id = parsePositiveId(req.params.id);
