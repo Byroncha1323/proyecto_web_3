@@ -1,0 +1,19 @@
+meta {
+  name: 07 Cambiar Etapa de Unidad Productiva
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/api/unidades-productivas/1/etapa
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "etapa_id": 4,
+    "fecha_cambio": "2026-11-20",
+    "observaciones": "Aplicación de inducción floral completada"
+  }
+}
