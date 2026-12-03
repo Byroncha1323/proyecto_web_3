@@ -31,5 +31,94 @@
 > **TODO:** Conforme cada integrante termine su módulo, debe documentar aquí ejemplos de `Request` y `Response` (con códigos `200`, `201`, `400`, `401`, `403`, `404`, `429`):
 - **Sebas Benavides**: Documentar `RF-02` (`/api/lotes`, `/api/fincas/:id/lotes`).
 - **Dar Cambronero**: Documentar `RF-03` y `RF-04` (`/api/secciones`, `/api/secciones/:id/areas`).
-- **Fabricio Vega**: Documentar `RF-05` (`/api/etapas-productivas`, `/api/unidades-productivas`).
+- **Fabricio Vega**: Documentar `RF-05` (`/api/etapas-productivas`, `/api/unidades-productivas`).- **Fabricio Vega (`RF-05` — Etapas Productivas, Unidades Productivas e Historial)**:
+
+### Catálogo de Etapas Productivas (`/api/etapas-productivas`)
+- `GET /api/etapas-productivas` (`ADMIN`, `OPERADOR`, `CONSULTA`) — Lista etapas ordenadas por `orden ASC` (`?estado=ACTIVA|INACTIVA`, `?incluirInactivas=true`).
+- `POST /api/etapas-productivas` (`ADMIN`) — Registra una etapa productiva (`nombre` único, `orden > 0`, `duracion_estimada_dias` opcional).
+- `GET /api/etapas-productivas/:id` (`ADMIN`, `OPERADOR`, `CONSULTA`) — Consulta el detalle de una etapa.
+- `PUT` / `PATCH /api/etapas-productivas/:id` (`ADMIN`) — Actualiza datos de una etapa productiva.
+- `DELETE /api/etapas-productivas/:id` (`ADMIN`) — Desactiva lógicamente la etapa (`estado = INACTIVA`, rechaza con `409` si tiene unidades productivas activas).
+- `GET /api/etapas-productivas/:id/secciones` (`ADMIN`, `OPERADOR`, `CONSULTA`) — Devuelve las secciones y unidades activas en esa etapa (únicamente secciones con `area_sembrada_ha > 0`).
+
+**Ejemplo `POST /api/etapas-productivas` (`201 Created`):**
+```json
+// Request
+{
+  "nombre": "Control Fitosanitario Especial",
+  "descripcion": "Monitoreo preventivo previo a cosecha",
+  "orden": 10,
+  "duracion_estimada_dias": 12
+}
+
+// Response (201)
+{
+  "ok": true,
+  "message": "Etapa productiva registrada.",
+  "data": {
+    "id": 10,
+    "nombre": "Control Fitosanitario Especial",
+    "descripcion": "Monitoreo preventivo previo a cosecha",
+    "orden": 10,
+    "duracion_estimada_dias": 12,
+    "estado": "ACTIVA"
+  }
+}
+```
+
+### Unidades Productivas e Historial (`/api/unidades-productivas`)
+- `GET /api/unidades-productivas` (`ADMIN`, `OPERADOR`, `CONSULTA`) — Lista unidades productivas en secciones con `area_sembrada_ha > 0` (`?seccionId=`, `?etapaId=`, `?estado=`).
+- `POST /api/unidades-productivas` (`ADMIN`, `OPERADOR`) — Crea una subdivisión sembrada dentro de una sección válida y registra automáticamente su primer estado (`ACTIVA`) en `historial_etapas`.
+- `GET /api/unidades-productivas/:id` (`ADMIN`, `OPERADOR`, `CONSULTA`) — Consulta la unidad productiva con su etapa actual, sección, lote y finca.
+- `PATCH /api/unidades-productivas/:id/etapa` (`ADMIN`, `OPERADOR`) — Cambia de etapa en transacción: cierra el registro previo (`FINALIZADA` + `fecha_fin`), inserta el nuevo (`ACTIVA`) y actualiza `etapa_actual_id`.
+- `GET /api/unidades-productivas/:id/etapa-actual` (`ADMIN`, `OPERADOR`, `CONSULTA`) — Consulta la etapa vigente de la unidad productiva.
+- `GET /api/unidades-productivas/:id/historial` (`ADMIN`, `OPERADOR`, `CONSULTA`) — Devuelve la evolución cronológica completa de etapas de la unidad.
+
+**Ejemplo `POST /api/unidades-productivas` (`201 Created` / `400 Bad Request`):**
+```json
+// Request
+{
+  "seccion_id": 4,
+  "etapa_actual_id": 2,
+  "codigo": "UP-SEC4-A",
+  "area_sembrada_ha": 6.0,
+  "fecha_siembra": "2026-11-05",
+  "observaciones": "Subdivisión A de Upala"
+}
+
+// Response error si seccion.area_sembrada_ha == 0 o si excede el área sembrada (400)
+{
+  "ok": false,
+  "error": {
+    "code": "AREA_EXCEDIDA",
+    "message": "El área solicitada supera el área sembrada disponible de la sección."
+  }
+}
+```
+
+**Ejemplo `PATCH /api/unidades-productivas/:id/etapa` (`200 OK`):**
+```json
+// Request
+{
+  "etapa_id": 4,
+  "fecha_cambio": "2026-11-20",
+  "observaciones": "Aplicación de inducción floral"
+}
+
+// Response (200)
+{
+  "ok": true,
+  "message": "Etapa productiva actualizada.",
+  "data": {
+    "id": 1,
+    "codigo": "UP-SEC1-A",
+    "etapa_actual_id": 4,
+    "etapa_actual": {
+      "id": 4,
+      "nombre": "Inducción floral",
+      "fecha_inicio_etapa": "2026-11-20"
+    }
+  }
+}
+```
 - **Feno (Yeferson)**: Documentar `RF-06` (`/api/reportes/*`) y consolidar/revisar la tabla final de endpoints.
