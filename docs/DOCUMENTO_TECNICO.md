@@ -1,39 +1,52 @@
-# Documento Técnico — API REST Control Agrícola de Piña
+# Documento técnico
 
-## 1. Arquitectura Base (Implementada por Byron)
+La API administra fincas, lotes, secciones, áreas y etapas del cultivo de piña. Los seis requisitos funcionales del enunciado se implementan en rutas REST con persistencia SQLite, autenticación JWT, autorización por rol y limitación de solicitudes.
 
-- **Tecnología**: Node.js + Express + SQLite (`node:sqlite` con `PRAGMA foreign_keys = ON`). No se utiliza JSON Server; se implementa una API REST real con capa de rutas, servicios, middlewares y persistencia relacional.
-- **Autenticación vs Autorización**:
-  - `authenticate` (`401 Unauthorized`): valida firma y vigencia de token JWT Bearer.
-  - `authorize(...roles)` (`403 Forbidden`): valida permisos por rol (`ADMIN`, `OPERADOR`, `CONSULTA`).
-- **API Rate Limiting (`429 Too Many Requests`)**:
-  - `apiLimiter`: limita consumo por usuario autenticado (`user:<id>`) o IP cliente (`ip:<ip>`).
-  - `authLimiter`: protege `/api/auth/login` contra fuerza bruta.
-- **Esquema de Base de Datos**: Definido en `database/schema.sql` con restricciones `CHECK` para evitar áreas negativas o suma de áreas superior al total de la sección.
+## Arquitectura y persistencia
 
----
+Se conserva la implementación existente con Node.js, Express y SQLite nativo (`node:sqlite`). `src/app.js` configura la aplicación; las rutas validan permisos y delegan las reglas de negocio a `src/services`. Los errores operacionales tienen formato JSON uniforme. Las consultas usan parámetros SQL.
 
-## 2. Decisiones y Reglas de Negocio por Completar por el Equipo
+Según la aclaración del docente, la referencia a JSON Server en el enunciado corresponde a la API y no debe utilizarse JSON Server. La solución utiliza Express para implementar los recursos, validaciones, transacciones, permisos e historial solicitados, con persistencia en SQLite. No requiere ejecutar un segundo servidor ni una base externa.
 
-> **TODO (Equipo / Consolidación y revisión final por Feno / Yeferson):**
-- **Sebas Benavides (`RF-02` — Validación de Capacidad de Lotes vs. Finca y Secciones)**:
-  - **Existencia y estado activo de la finca (`FINCA_INACTIVE`)**: Todo lote nuevo o reactivado debe vincularse a una finca existente con `estado = 'ACTIVA'`. Si la finca no existe se responde `404 FINCA_NOT_FOUND`; si se encuentra `INACTIVA` se rechaza con `400 FINCA_INACTIVE`.
-  - **Unicidad de código por finca (`DUPLICATE_CODE`)**: El par `(finca_id, codigo)` se normaliza a mayúsculas y debe ser único dentro de la misma finca. Cualquier duplicado en creación o edición retorna `409 DUPLICATE_CODE`.
-  - **Control de capacidad máxima de la finca (`AREA_CAPACITY_EXCEEDED`)**: Antes de insertar o actualizar un lote con `estado = 'ACTIVO'`, el servicio `lotes.service.js` suma `area_total_ha` de todos los lotes activos de esa finca (excluyendo el lote actual en caso de edición) y valida que `area_usada + nueva_area <= finca.area_total_ha` (redondeado a 4 decimales mediante `roundHa`), rechazando excesos con `400 AREA_CAPACITY_EXCEEDED`.
-  - **Integridad descendente con secciones activas (`AREA_CONFLICT`)**: Al modificar `area_total_ha` mediante `PUT/PATCH /api/lotes/:id`, el nuevo valor no puede ser inferior a la suma de `area_total_ha` de las secciones con `estado = 'ACTIVA'` pertenecientes a ese lote (`400 AREA_CONFLICT`), además de exponer el balance consolidado en `GET /api/lotes/:id/resumen`.
-- **Dar Cambronero**: Documentar la distribución mutuamente excluyente de áreas (`sin_preparar`, `preparada`, `sembrada`, `disponible`) y cómo se evita la doble contabilidad (`RF-03` / `RF-04`).
-- **Fabricio Vega (`RF-05` — Reglas de Negocio de Etapas, Unidades Productivas e Historial Transaccional)**:
-  - **Restricción estricta de área sembrada (`area_sembrada_ha > 0`)**: Las etapas productivas únicamente aplican sobre áreas efectivamente sembradas. Tanto al registrar unidades productivas (`POST /api/unidades-productivas`) como al listar unidades o consultar `GET /api/etapas-productivas/:id/secciones`, el sistema exige que la sección esté `ACTIVA` y posea `area_sembrada_ha > 0`, rechazando con `400 SECCION_SIN_AREA_SEMBRADA` cualquier intento sobre terrenos disponibles, sin preparar o únicamente preparados.
-  - **Subdivisiones independientes (`unidades_productivas`)**: Una misma sección puede dividirse en múltiples unidades productivas con fechas de siembra y etapas distintas (por ejemplo, `UP-SEC1-A` y `UP-SEC1-B`). Antes de insertar, el servicio calcula la suma de `area_sembrada_ha` de las unidades `ACTIVA` de la sección y verifica que `suma_actual + nueva_area <= seccion.area_sembrada_ha` (redondeado a 4 decimales), evitando sobreasignación (`400 AREA_EXCEDIDA`).
-  - **Trazabilidad atómica con `runInTransaction`**:
-    - Al crear una unidad productiva, dentro de una única transacción SQLite (`BEGIN IMMEDIATE ... COMMIT`) se inserta la fila en `unidades_productivas` y su primer registro en `historial_etapas` con `estado_registro = 'ACTIVA'`, `fecha_fin = NULL` y el `registrado_por` del token JWT.
-    - Al ejecutar `PATCH /api/unidades-productivas/:id/etapa`, se valida coherencia cronológica (`fecha_cambio >= fecha_inicio` de la etapa vigente) y, dentro de una transacción atómica, se marca la etapa anterior como `FINALIZADA` asignando `fecha_fin = fecha_cambio`, se inserta el nuevo registro `ACTIVA` y se actualiza `etapa_actual_id`. Si cualquier paso falla, se ejecuta `ROLLBACK` automático para evitar estados inconsistentes entre la unidad y su historial.
-- **Feno (Yeferson)**: Documentar las consultas de consolidación, métricas de producción (`RF-06`) y revisar el documento completo.
----
+`database/schema.sql` crea las siete tablas, índices, claves foráneas y restricciones. `src/db/init.js` crea usuarios con contraseñas bcrypt y carga `database/seed.sql` en una base nueva. El arranque no vuelve a insertar los datos de demostración si ya existe el catálogo. `db:reset` elimina la base indicada por `DB_PATH` y vuelve a crearla. El diagrama está en [diagrama_er.md](diagrama_er.md).
 
-## Reglas de Negocio: Secciones y Áreas Mutuamente Excluyentes (RF-03 y RF-04)
+## Jerarquía y eliminación lógica
 
-- **No doble contabilidad (áreas mutuamente excluyentes):** Cada superficie física de una sección pertenece a una sola categoría (`area_sin_preparar_ha`, `area_preparada_ha`, `area_sembrada_ha` o `area_disponible_ha`). Todas deben ser `>= 0` y su suma redondeada a 4 decimales nunca puede superar `area_total_ha` de la sección.
-- **Capacidad del lote y lote activo:** Solo se admiten secciones activas en lotes existentes con `estado = 'ACTIVO'`, y la suma de `area_total_ha` de las secciones activas del lote no puede exceder `lote.area_total_ha`.
-- **Protección de unidades productivas activas y producción real:** `area_sembrada_ha` no puede reducirse por debajo de la suma de `area_sembrada_ha` de las `unidades_productivas` activas de la sección, y una sección sin área sembrada no se considera en producción.
-- **Estado de utilización automático:** Se calcula como `'INACTIVA'` si la sección está inactiva, el estado único si solo hay un área `> 0`, o `'MIXTA'` si coexisten dos o más áreas con valor positivo.
+Cada lote pertenece a una finca, cada sección a un lote y cada unidad productiva a una sección. Los códigos de lotes, secciones y unidades son únicos dentro de su padre. Los servicios rechazan referencias inexistentes, códigos duplicados y exceso de capacidad: lotes activos dentro del área de finca y secciones activas dentro del área de lote. Tampoco se puede reducir el área del padre por debajo de la asignada.
+
+Eliminar una finca, lote o sección cambia su estado; conserva los datos y el historial. Los reportes globales excluyen una sección cuando ella, su lote o su finca están inactivos. No se borran descendientes en cascada. Las consultas por identificador conservan acceso a registros desactivados para trazabilidad.
+
+## Distribución de áreas
+
+Cada superficie se registra en una sola categoría:
+
+- `area_sin_preparar_ha`: terreno incorporado al control productivo pendiente de preparación.
+- `area_preparada_ha`: preparado sin siembra.
+- `area_sembrada_ha`: efectivamente sembrado.
+- `area_disponible_ha`: reserva sin incorporar al proceso, sin preparación ni siembra.
+
+La distinción entre sin preparar y disponible resuelve las dos categorías similares del enunciado sin sumarlas dos veces. Las cuatro áreas son no negativas y su suma no supera `area_total_ha`. Se permiten superficies todavía sin clasificar porque el enunciado exige suma menor o igual al total; se exponen como `area_sin_clasificar_ha` en la consulta de sección. Se redondea a cuatro decimales. Crear una sección sin distribución asigna todo a disponible. En PATCH los campos omitidos conservan su valor: al trasladar área entre categorías deben enviarse ambos valores.
+
+El estado de utilización se calcula con la distribución: un solo tipo positivo produce su condición, varios producen `MIXTA` y una sección desactivada produce `INACTIVA`. El área sembrada no puede bajar de la suma de unidades activas. Una sección sin siembra no aparece en producción.
+
+## Etapas e historial
+
+El catálogo contiene las nueve etapas de referencia y se administra por endpoints. Las unidades permiten superficies de una misma sección con distintas fechas de siembra y etapas. Para asociar una etapa se registra una unidad sobre área ya sembrada; si toda la sección tiene la misma etapa basta una unidad que abarque esa superficie. La suma de unidades activas no supera la superficie sembrada de la sección.
+
+Crear una unidad inserta su primer historial en una transacción. Cambiar de etapa cierra el registro vigente con fecha final y estado `FINALIZADA`, crea otro `ACTIVA` y actualiza la unidad dentro de una única transacción. Cualquier error revierte todas las operaciones. Las fechas tienen formato `YYYY-MM-DD`, deben existir en el calendario y el cambio no puede preceder al inicio vigente. Se registran observaciones, usuario y fechas. La sección permite consultar las etapas de todas sus unidades y su historial conjunto. Las etapas en uso por unidades activas no se pueden desactivar mediante DELETE ni PATCH/PUT.
+
+## Reportes
+
+RF-06 ofrece resumen general y distribución por finca, lote, sección y etapa. Los totales de preparación, siembra, pendientes y disponibilidad proceden de las secciones activas de jerarquías activas, sumadas una sola vez. El área total del resumen general es la superficie de secciones incluidas; no debe confundirse con la superficie completa de las fincas. Los reportes por finca y lote muestran tanto el área física del padre como el área de sus secciones. Una finca o lote activo sin secciones aparece con ceros.
+
+La producción por etapa suma áreas de unidades y cuenta secciones distintas por etapa. Una sección con dos etapas aparece una vez en cada etapa; esas cantidades de secciones no se suman para obtener un total global distinto. Las superficies sembradas aún sin unidad están en el reporte de áreas, pero no tienen etapa asignada y no se atribuyen a ninguna etapa.
+
+## Autenticación, autorización y consumo
+
+El login valida contraseña bcrypt y emite JWT con caducidad configurable. `authenticate` verifica el token y el usuario activo (`401`). `authorize` verifica roles (`403`). ADMIN administra todo; OPERADOR gestiona lotes, secciones, áreas y unidades; CONSULTA solo consulta. Todas las rutas de negocio requieren token.
+
+El límite general usa el usuario del JWT válido o la IP del cliente. El login tiene un límite adicional por IP. Los valores se configuran en `.env`; al excederlos se devuelve `429` con encabezados de límite y reintento. Los errores de validación, inexistencia y conflicto devuelven `400`, `404` y `409` respectivamente.
+
+## Verificación y ejecución
+
+[README.md](../README.md) describe instalación, variables, arranque, ejemplos y uso de Bruno. `npm test` ejecuta todos los archivos `tests/*.test.js` sobre bases en memoria y puertos temporales, sin modificar la base de uso local. Las pruebas verifican CRUD, capacidades, distribución, subdivisiones, transacciones de historial, filtros, agregados conocidos, exclusión de inactivos, tokens, permisos y respuesta `429`.
