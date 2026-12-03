@@ -1,0 +1,20 @@
+meta {
+  name: 08 Crear Lote Directo
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/lotes
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "finca_id": 1,
+    "codigo": "LOT-004",
+    "nombre": "Lote Oeste",
+    "area_total_ha": 12.0
+  }
+}
