@@ -1,0 +1,20 @@
+meta {
+  name: 02 Crear Etapa Productiva
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/etapas-productivas
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "nombre": "Control Fitosanitario Especial",
+    "descripcion": "Monitoreo preventivo previo a cosecha",
+    "orden": 10,
+    "duracion_estimada_dias": 12
+  }
+}
