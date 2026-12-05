@@ -8,9 +8,7 @@ const router = express.Router();
 router.use(authenticate);
 router.use(authorize('ADMIN', 'OPERADOR', 'CONSULTA'));
 
-// RF-06: Reportes y Consultas Consolidadas
-
-// Totales globales consolidados de hectáreas por condición productiva
+// RF-06: Totales globales de hectáreas preparadas, sembradas, sin preparar y disponibles
 router.get(
   '/resumen-general',
   asyncHandler((_req, res) => {
@@ -19,7 +17,7 @@ router.get(
   })
 );
 
-// Distribución consolidada de áreas agrupada por finca activa
+// RF-06: Consolidado de áreas por finca activa y totales generales
 router.get(
   '/areas-por-finca',
   asyncHandler((_req, res) => {
@@ -28,7 +26,7 @@ router.get(
   })
 );
 
-// Distribución de áreas por lote activo (filtro opcional ?fincaId=)
+// RF-06: Distribución consolidada de áreas por lote activo (?fincaId= opcional)
 router.get(
   '/areas-por-lote',
   asyncHandler((req, res) => {
@@ -37,7 +35,7 @@ router.get(
   })
 );
 
-// Distribución de áreas por sección activa (filtros opcionales ?fincaId= y ?loteId=)
+// RF-06: Distribución de áreas por sección activa (?fincaId= y ?loteId= opcionales)
 router.get(
   '/areas-por-seccion',
   asyncHandler((req, res) => {
@@ -46,7 +44,7 @@ router.get(
   })
 );
 
-// Consolidado de secciones y hectáreas sembradas agrupadas por etapa productiva
+// RF-06: Cantidad de secciones distintas y área sembrada distribuida por etapa productiva
 router.get(
   '/produccion-por-etapa',
   asyncHandler((_req, res) => {

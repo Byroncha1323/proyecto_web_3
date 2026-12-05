@@ -7,9 +7,7 @@ const { asyncHandler, parsePositiveId } = require('../utils/validators');
 const router = express.Router();
 router.use(authenticate);
 
-// RF-05: Unidades Productivas e Historial
-
-// Listar unidades productivas activas con filtros opcionales (?seccionId=, ?etapaId=, ?estado=)
+// RF-05: Listar unidades productivas sembradas con filtros opcionales (?seccionId=, ?etapaId=, ?estado=)
 router.get(
   '/',
   authorize('ADMIN', 'OPERADOR', 'CONSULTA'),
@@ -19,7 +17,7 @@ router.get(
   })
 );
 
-// Registrar unidad productiva sobre área sembrada y crear historial inicial (ADMIN, OPERADOR)
+// RF-05: Asociar etapa productiva inicial a una sección o unidad productiva sembrada
 router.post(
   '/',
   authorize('ADMIN', 'OPERADOR'),
@@ -29,7 +27,7 @@ router.post(
   })
 );
 
-// Consultar detalle de una unidad productiva por ID
+// RF-05: Consultar unidad productiva por identificador
 router.get(
   '/:id',
   authorize('ADMIN', 'OPERADOR', 'CONSULTA'),
@@ -40,7 +38,7 @@ router.get(
   })
 );
 
-// Cambiar etapa productiva de una unidad de forma transaccional (ADMIN, OPERADOR)
+// RF-05: Cambiar etapa productiva en transacción atómica registrando historial
 router.patch(
   '/:id/etapa',
   authorize('ADMIN', 'OPERADOR'),
@@ -51,7 +49,7 @@ router.patch(
   })
 );
 
-// Consultar la etapa productiva actual de una unidad productiva
+// RF-05: Consultar etapa actual de una unidad productiva
 router.get(
   '/:id/etapa-actual',
   authorize('ADMIN', 'OPERADOR', 'CONSULTA'),
@@ -62,7 +60,7 @@ router.get(
   })
 );
 
-// Consultar historial cronológico completo de etapas de una unidad productiva
+// RF-05: Consultar historial cronológico de etapas de una unidad productiva
 router.get(
   '/:id/historial',
   authorize('ADMIN', 'OPERADOR', 'CONSULTA'),

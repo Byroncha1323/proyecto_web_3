@@ -4,6 +4,7 @@ const { createApp } = require('./app');
 
 const PORT = Number(process.env.PORT || 3000);
 
+// Inicializa esquema SQLite y carga datos semilla si la base es nueva
 initializeDatabase({ seed: true });
 const app = createApp();
 

@@ -7,9 +7,7 @@ const { asyncHandler, parsePositiveId } = require('../utils/validators');
 const router = express.Router();
 router.use(authenticate);
 
-// RF-05: Catálogo de Etapas Productivas
-
-// Listar catálogo de etapas productivas ordenado por secuencia
+// RF-05: Consultar catálogo de etapas productivas ordenadas por secuencia
 router.get(
   '/',
   authorize('ADMIN', 'OPERADOR', 'CONSULTA'),
@@ -19,7 +17,7 @@ router.get(
   })
 );
 
-// Registrar nueva etapa productiva en el catálogo (solo ADMIN)
+// RF-05: Registrar nueva etapa productiva en el catálogo (solo ADMIN)
 router.post(
   '/',
   authorize('ADMIN'),
@@ -29,7 +27,7 @@ router.post(
   })
 );
 
-// Consultar detalle de una etapa productiva por ID
+// RF-05: Consultar etapa productiva por identificador
 router.get(
   '/:id',
   authorize('ADMIN', 'OPERADOR', 'CONSULTA'),
@@ -40,7 +38,7 @@ router.get(
   })
 );
 
-// Actualizar etapa productiva completa (PUT, solo ADMIN)
+// RF-05: Actualizar etapa productiva del catálogo (PUT / PATCH, solo ADMIN)
 router.put(
   '/:id',
   authorize('ADMIN'),
@@ -51,7 +49,6 @@ router.put(
   })
 );
 
-// Actualizar etapa productiva parcial (PATCH, solo ADMIN)
 router.patch(
   '/:id',
   authorize('ADMIN'),
@@ -62,7 +59,7 @@ router.patch(
   })
 );
 
-// Desactivar etapa productiva si no tiene unidades activas asociadas (solo ADMIN)
+// RF-05: Desactivar lógicamente etapa productiva si no está en uso (solo ADMIN)
 router.delete(
   '/:id',
   authorize('ADMIN'),
@@ -73,7 +70,7 @@ router.delete(
   })
 );
 
-// Consultar todas las secciones sembradas que se encuentran en una etapa específica
+// RF-05: Consultar todas las secciones sembradas que están en una etapa determinada
 router.get(
   '/:id/secciones',
   authorize('ADMIN', 'OPERADOR', 'CONSULTA'),

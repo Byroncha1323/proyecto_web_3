@@ -1,3 +1,7 @@
+/**
+ * Script CLI de inicialización y reinicio limpio de la base de datos SQLite.
+ * Uso: npm run db:init | npm run db:reset
+ */
 require('dotenv').config();
 const fs = require('node:fs');
 const path = require('node:path');
