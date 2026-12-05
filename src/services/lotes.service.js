@@ -7,6 +7,7 @@ const {
   roundHa
 } = require('../utils/validators');
 
+/** Obtiene un lote por su ID o lanza 404 si no existe. */
 function getLoteOrThrow(id) {
   const db = getDb();
   const lote = db.prepare('SELECT * FROM lotes WHERE id = ?').get(id);
@@ -16,6 +17,7 @@ function getLoteOrThrow(id) {
   return lote;
 }
 
+/** Lista lotes con filtros opcionales por fincaId, estado o incluirInactivos. */
 function listLotes(filters = {}) {
   const db = getDb();
   const { fincaId, estado, incluirInactivos } = filters;
@@ -43,6 +45,7 @@ function listLotes(filters = {}) {
   return db.prepare(`SELECT * FROM lotes ${whereClause} ORDER BY id ASC`).all(...params);
 }
 
+/** Registra un lote validando finca activa, código único y capacidad disponible. */
 function createLote(payload) {
   const fincaId = parsePositiveId(payload?.finca_id, 'finca_id');
   const codigo = requireNonEmptyString(payload?.codigo, 'codigo').toUpperCase();
@@ -106,6 +109,7 @@ function createLote(payload) {
   return getLoteOrThrow(result.lastInsertRowid);
 }
 
+/** Actualiza un lote verificando capacidad de finca padre y área ocupada por secciones activas. */
 function updateLote(id, payload) {
   const current = getLoteOrThrow(id);
   const db = getDb();
@@ -190,6 +194,7 @@ function updateLote(id, payload) {
   return getLoteOrThrow(id);
 }
 
+/** Realiza eliminación lógica cambiando el estado del lote a INACTIVO. */
 function softDeleteLote(id) {
   const current = getLoteOrThrow(id);
   if (current.estado === 'INACTIVO') {
@@ -200,6 +205,7 @@ function softDeleteLote(id) {
   return getLoteOrThrow(id);
 }
 
+/** Consulta las secciones asociadas a un lote (activas por defecto). */
 function getLoteSecciones(loteId, filters = {}) {
   getLoteOrThrow(loteId);
   const db = getDb();
@@ -211,6 +217,7 @@ function getLoteSecciones(loteId, filters = {}) {
     .all(loteId);
 }
 
+/** Genera el resumen de estructura y distribución de hectáreas de un lote. */
 function getLoteResumen(loteId) {
   const lote = getLoteOrThrow(loteId);
   const db = getDb();

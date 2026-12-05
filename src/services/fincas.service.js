@@ -2,6 +2,7 @@ const { getDb } = require('../db/connection');
 const { ApiError } = require('../utils/ApiError');
 const { requireNonEmptyString, requireValidArea, roundHa } = require('../utils/validators');
 
+/** Obtiene una finca por su ID o lanza 404 si no existe. */
 function getFincaOrThrow(id) {
   const db = getDb();
   const finca = db.prepare('SELECT * FROM fincas WHERE id = ?').get(id);
@@ -11,6 +12,7 @@ function getFincaOrThrow(id) {
   return finca;
 }
 
+/** Lista fincas activas o filtradas por estado / incluirInactivas. */
 function listFincas(filters = {}) {
   const db = getDb();
   const { estado, incluirInactivas } = filters;
@@ -30,6 +32,7 @@ function listFincas(filters = {}) {
   return db.prepare("SELECT * FROM fincas WHERE estado = 'ACTIVA' ORDER BY id ASC").all();
 }
 
+/** Registra una nueva finca validando código único y área positiva. */
 function createFinca(payload) {
   const codigo = requireNonEmptyString(payload?.codigo, 'codigo').toUpperCase();
   const nombre = requireNonEmptyString(payload?.nombre, 'nombre');
@@ -56,6 +59,7 @@ function createFinca(payload) {
   return getFincaOrThrow(result.lastInsertRowid);
 }
 
+/** Actualiza datos de finca asegurando que su área cubra los lotes activos. */
 function updateFinca(id, payload) {
   const current = getFincaOrThrow(id);
   const db = getDb();
@@ -103,6 +107,7 @@ function updateFinca(id, payload) {
   return getFincaOrThrow(id);
 }
 
+/** Realiza eliminación lógica cambiando el estado de la finca a INACTIVA. */
 function softDeleteFinca(id) {
   const current = getFincaOrThrow(id);
   if (current.estado === 'INACTIVA') {
@@ -113,6 +118,7 @@ function softDeleteFinca(id) {
   return getFincaOrThrow(id);
 }
 
+/** Lista los lotes pertenecientes a una finca (activos por defecto). */
 function getFincaLotes(fincaId, filters = {}) {
   getFincaOrThrow(fincaId);
   const db = getDb();
@@ -122,6 +128,7 @@ function getFincaLotes(fincaId, filters = {}) {
   return db.prepare("SELECT * FROM lotes WHERE finca_id = ? AND estado = 'ACTIVO' ORDER BY id ASC").all(fincaId);
 }
 
+/** Consolida estructura, distribución de hectáreas y producción por etapa de una finca. */
 function getFincaResumen(fincaId) {
   const finca = getFincaOrThrow(fincaId);
   const db = getDb();

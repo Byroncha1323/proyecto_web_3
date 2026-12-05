@@ -7,6 +7,7 @@ const {
   roundHa
 } = require('../utils/validators');
 
+/** Calcula el estado de utilización de una sección según sus áreas positivas. */
 function calcularEstadoUtilizacion(seccion, areas) {
   if (seccion.estado === 'INACTIVA') {
     return 'INACTIVA';
@@ -33,6 +34,7 @@ function calcularEstadoUtilizacion(seccion, areas) {
   return 'MIXTA';
 }
 
+/** Obtiene una sección con los datos de su lote y finca padre, o lanza 404. */
 function getSeccionOrThrow(id) {
   const db = getDb();
   const seccion = db
@@ -59,6 +61,7 @@ function getSeccionOrThrow(id) {
   return seccion;
 }
 
+/** Lista secciones con filtros por lote, finca, estado y condición productiva. */
 function listSecciones(filters = {}) {
   const db = getDb();
   const { loteId, fincaId, condicion, estado, incluirInactivas } = filters;
@@ -134,6 +137,7 @@ function listSecciones(filters = {}) {
     .all(...params);
 }
 
+/** Valida que las 4 categorías de área sean >= 0 y su suma no supere area_total_ha. */
 function validarDistribucionAreas(areaTotalHa, areas) {
   const sinPreparar = requireValidArea(areas.area_sin_preparar_ha, 'area_sin_preparar_ha', { allowZero: true });
   const preparada = requireValidArea(areas.area_preparada_ha, 'area_preparada_ha', { allowZero: true });
@@ -157,6 +161,7 @@ function validarDistribucionAreas(areaTotalHa, areas) {
   };
 }
 
+/** Registra una sección dentro de un lote activo respetando su capacidad disponible. */
 function createSeccion(payload) {
   const loteId = parsePositiveId(payload?.lote_id, 'lote_id');
   const codigo = requireNonEmptyString(payload?.codigo, 'codigo').toUpperCase();
@@ -251,6 +256,7 @@ function createSeccion(payload) {
   return getSeccionOrThrow(result.lastInsertRowid);
 }
 
+/** Actualiza datos y/o áreas de una sección manteniendo coherencia con lote y unidades activas. */
 function updateSeccion(id, payload) {
   const current = getSeccionOrThrow(id);
   const db = getDb();
@@ -360,6 +366,7 @@ function updateSeccion(id, payload) {
   return getSeccionOrThrow(id);
 }
 
+/** Realiza eliminación lógica marcando la sección y su utilización como INACTIVA. */
 function softDeleteSeccion(id) {
   const current = getSeccionOrThrow(id);
   if (current.estado === 'INACTIVA') {
@@ -370,6 +377,7 @@ function softDeleteSeccion(id) {
   return getSeccionOrThrow(id);
 }
 
+/** Redistribuye las áreas de una sección sin doble contabilidad ni descenso bajo unidades activas. */
 function updateSeccionAreas(id, payload) {
   const current = getSeccionOrThrow(id);
   const db = getDb();
@@ -416,6 +424,7 @@ function updateSeccionAreas(id, payload) {
   return getSeccionAreas(id);
 }
 
+/** Devuelve la distribución detallada en hectáreas de una sección y su área sin clasificar. */
 function getSeccionAreas(id) {
   const seccion = getSeccionOrThrow(id);
   const sumaClasificada = roundHa(
@@ -443,6 +452,7 @@ function getSeccionAreas(id) {
   };
 }
 
+/** Consulta la etapa productiva actual de una sección; devuelve en_produccion: false si no tiene siembra. */
 function getSeccionEtapaActual(id) {
   const seccion = getSeccionOrThrow(id);
   const db = getDb();
@@ -484,6 +494,7 @@ function getSeccionEtapaActual(id) {
   };
 }
 
+/** Consulta el historial cronológico consolidado de etapas de las unidades de una sección. */
 function getSeccionHistorialEtapas(id) {
   const seccion = getSeccionOrThrow(id);
   const db = getDb();

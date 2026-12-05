@@ -12,11 +12,13 @@ function roundAreas(row) {
     [key, key.endsWith('_ha') ? roundHa(value) : value]));
 }
 
+/** Consolida totales globales de hectáreas por condición en jerarquías activas. */
 function getResumenGeneralAreas() {
   const sums = AREA_FIELDS.map((field) => `COALESCE(SUM(s.${field}), 0) AS ${field}`).join(', ');
   return roundAreas(getDb().prepare(`SELECT COUNT(*) AS cantidad_secciones, ${sums} ${ACTIVE_FROM}`).get());
 }
 
+/** Consolida áreas por sección activa con filtros opcionales por fincaId y loteId. */
 function getAreasPorSeccion(filters = {}) {
   const params = [];
   let where = '';
@@ -32,6 +34,7 @@ function getAreasPorSeccion(filters = {}) {
     ${ACTIVE_FROM}${where} ORDER BY f.id, l.id, s.id`).all(...params).map(roundAreas);
 }
 
+/** Consolida áreas por lote activo conservando lotes vacíos en 0 ha. */
 function getAreasPorLote(filters = {}) {
   const params = [];
   let filter = '';
@@ -49,6 +52,7 @@ function getAreasPorLote(filters = {}) {
     GROUP BY l.id ORDER BY f.id, l.id`).all(...params).map(roundAreas);
 }
 
+/** Consolida áreas por finca activa junto con el resumen total general. */
 function getAreasPorFinca() {
   const fincas = getDb().prepare(`SELECT f.id AS finca_id, f.codigo, f.nombre, f.area_total_ha,
     COUNT(DISTINCT l.id) AS cantidad_lotes, COUNT(s.id) AS cantidad_secciones,
@@ -61,6 +65,7 @@ function getAreasPorFinca() {
   return { fincas, totales: getResumenGeneralAreas() };
 }
 
+/** Consolida secciones distintas y hectáreas sembradas activas por etapa productiva. */
 function getProduccionPorEtapa() {
   // Sumar unidades evita repetir el área completa de una sección por cada subdivisión.
   return getDb().prepare(`SELECT ep.id AS etapa_id, ep.nombre AS etapa,

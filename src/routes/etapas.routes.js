@@ -9,6 +9,7 @@ router.use(authenticate);
 
 // RF-05: Catálogo de Etapas Productivas
 
+// Listar catálogo de etapas productivas ordenado por secuencia
 router.get(
   '/',
   authorize('ADMIN', 'OPERADOR', 'CONSULTA'),
@@ -18,6 +19,7 @@ router.get(
   })
 );
 
+// Registrar nueva etapa productiva en el catálogo (solo ADMIN)
 router.post(
   '/',
   authorize('ADMIN'),
@@ -27,6 +29,7 @@ router.post(
   })
 );
 
+// Consultar detalle de una etapa productiva por ID
 router.get(
   '/:id',
   authorize('ADMIN', 'OPERADOR', 'CONSULTA'),
@@ -37,6 +40,7 @@ router.get(
   })
 );
 
+// Actualizar etapa productiva completa (PUT, solo ADMIN)
 router.put(
   '/:id',
   authorize('ADMIN'),
@@ -47,6 +51,7 @@ router.put(
   })
 );
 
+// Actualizar etapa productiva parcial (PATCH, solo ADMIN)
 router.patch(
   '/:id',
   authorize('ADMIN'),
@@ -57,6 +62,7 @@ router.patch(
   })
 );
 
+// Desactivar etapa productiva si no tiene unidades activas asociadas (solo ADMIN)
 router.delete(
   '/:id',
   authorize('ADMIN'),
@@ -67,6 +73,7 @@ router.delete(
   })
 );
 
+// Consultar todas las secciones sembradas que se encuentran en una etapa específica
 router.get(
   '/:id/secciones',
   authorize('ADMIN', 'OPERADOR', 'CONSULTA'),

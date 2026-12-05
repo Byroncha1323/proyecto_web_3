@@ -4,6 +4,7 @@ const { parsePositiveId, requireNonEmptyString, requireValidArea, roundHa } = re
 
 const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
+/** Valida que una fecha exista en el calendario con formato estricto YYYY-MM-DD. */
 function requireIsoDate(value, fieldName) {
   const clean = requireNonEmptyString(value, fieldName);
   if (!ISO_DATE_REGEX.test(clean) || Number.isNaN(Date.parse(`${clean}T00:00:00Z`)) || new Date(`${clean}T00:00:00Z`).toISOString().slice(0, 10) !== clean) {
@@ -88,6 +89,7 @@ const BASE_UNIDAD_SELECT = `
   INNER JOIN fincas f ON f.id = l.finca_id
 `;
 
+/** Obtiene una unidad productiva con su etapa actual y jerarquía, o lanza 404. */
 function getUnidadOrThrow(id) {
   const db = getDb();
   const row = db.prepare(`${BASE_UNIDAD_SELECT} WHERE up.id = ?`).get(id);
@@ -97,6 +99,7 @@ function getUnidadOrThrow(id) {
   return formatUnidadRow(row);
 }
 
+/** Lista unidades productivas de jerarquías activas con área sembrada positiva. */
 function listUnidades(filters = {}) {
   const db = getDb();
   const conditions = ["s.area_sembrada_ha > 0", "s.estado = 'ACTIVA'", "l.estado = 'ACTIVO'", "f.estado = 'ACTIVA'"];
@@ -133,6 +136,7 @@ function listUnidades(filters = {}) {
   return db.prepare(sql).all(...params).map(formatUnidadRow);
 }
 
+/** Crea una unidad productiva sobre área sembrada disponible y registra su historial inicial en transacción. */
 function createUnidadProductiva(payload, userId) {
   const seccionId = parsePositiveId(payload?.seccion_id, 'seccion_id');
   const etapaActualId = parsePositiveId(
@@ -234,6 +238,7 @@ function createUnidadProductiva(payload, userId) {
   return getUnidadOrThrow(newUnidadId);
 }
 
+/** Cambia la etapa de una unidad en transacción atómica cerrando el historial previo y abriendo el nuevo. */
 function cambiarEtapaUnidad(unidadId, payload, userId) {
   const unidad = getUnidadOrThrow(unidadId);
 
@@ -322,6 +327,7 @@ function cambiarEtapaUnidad(unidadId, payload, userId) {
   return getUnidadOrThrow(unidadId);
 }
 
+/** Consulta el historial cronológico completo de etapas productivas de una unidad. */
 function getHistorialUnidad(unidadId) {
   const unidad = getUnidadOrThrow(unidadId);
   const db = getDb();

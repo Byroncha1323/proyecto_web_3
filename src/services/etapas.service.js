@@ -17,6 +17,7 @@ function parseOptionalDuration(value) {
   return parsePositiveInt(value, 'duracion_estimada_dias');
 }
 
+/** Obtiene una etapa del catálogo por su ID o lanza 404. */
 function getEtapaOrThrow(id) {
   const db = getDb();
   const etapa = db.prepare('SELECT * FROM etapas_productivas WHERE id = ?').get(id);
@@ -26,6 +27,7 @@ function getEtapaOrThrow(id) {
   return etapa;
 }
 
+/** Lista el catálogo de etapas productivas ordenado por secuencia. */
 function listEtapas(filters = {}) {
   const db = getDb();
   const { estado, incluirInactivas } = filters;
@@ -49,6 +51,7 @@ function listEtapas(filters = {}) {
     .all();
 }
 
+/** Registra una nueva etapa productiva verificando nombre único. */
 function createEtapa(payload) {
   const nombre = requireNonEmptyString(payload?.nombre, 'nombre');
   const descripcion =
@@ -81,6 +84,7 @@ function createEtapa(payload) {
   return getEtapaOrThrow(Number(result.lastInsertRowid));
 }
 
+/** Actualiza una etapa e impide desactivarla si tiene unidades productivas activas. */
 function updateEtapa(id, payload) {
   const current = getEtapaOrThrow(id);
   const db = getDb();
@@ -129,6 +133,7 @@ function updateEtapa(id, payload) {
   return getEtapaOrThrow(id);
 }
 
+/** Desactiva lógicamente una etapa si no está en uso por unidades productivas activas. */
 function softDeleteEtapa(id) {
   const current = getEtapaOrThrow(id);
   if (current.estado === 'INACTIVA') {
@@ -152,6 +157,7 @@ function softDeleteEtapa(id) {
   return getEtapaOrThrow(id);
 }
 
+/** Agrupa las secciones activas y sus unidades sembradas ubicadas en una etapa determinada. */
 function getSeccionesByEtapa(etapaId) {
   const etapa = getEtapaOrThrow(etapaId);
   const db = getDb();
