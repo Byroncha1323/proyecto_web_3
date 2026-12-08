@@ -231,8 +231,8 @@ class AgricolaTest extends TestCase
         $this->getJson('/api/fincas')->assertOk();
         $this->getJson('/api/fincas')->assertStatus(429)->assertHeader('Retry-After')->assertJsonPath('error.code', 'RATE_LIMIT_EXCEEDED');
         config(['agro.auth_max_requests' => 1]);
-        // La autenticación previa ya consumió un intento para esta IP.
-        $this->postJson('/api/auth/login', ['email' => 'bad@example.com', 'password' => 'wrong'])->assertStatus(429);
+        $this->postJson('/api/auth/login', ['email' => 'bad@example.com', 'password' => 'wrong'])->assertStatus(401);
+        $this->postJson('/api/auth/login', ['email' => 'bad@example.com', 'password' => 'wrong'])->assertStatus(429)->assertHeader('Retry-After')->assertJsonPath('error.code', 'AUTH_RATE_LIMIT_EXCEEDED');
     }
 
     public function test_seed_is_repeatable_without_resetting_changes(): void
