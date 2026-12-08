@@ -4,6 +4,9 @@ namespace App\Services;
 
 use Illuminate\Support\Facades\DB;
 
+/**
+ * Genera reportes consolidados de áreas y producción por etapa excluyendo jerarquías inactivas (RF-06).
+ */
 class ReporteService
 {
     private function activeSections()
@@ -16,6 +19,9 @@ class ReporteService
         return implode(', ', array_map(fn ($f) => "ROUND(COALESCE(SUM($alias.$f),0),4) AS $f", array_merge(['area_total_ha'], AgricolaService::AREAS)));
     }
 
+    /**
+     * Consolida hectáreas totales, sin preparar, preparadas, sembradas y disponibles.
+     */
     public function general(): object
     {
         return $this->activeSections()->selectRaw('COUNT(*) AS cantidad_secciones, '.$this->sums())->first();
@@ -50,6 +56,9 @@ class ReporteService
         return ['fincas' => $rows, 'totales' => $this->general()];
     }
 
+    /**
+     * Consolida secciones distintas y área sembrada por etapa productiva activa.
+     */
     public function stages(?int $farmId = null)
     {
         $q = $this->activeSections()->join('unidades_productivas as up', 'up.seccion_id', '=', 's.id')->join('etapas_productivas as ep', 'ep.id', '=', 'up.etapa_actual_id')->where('up.estado', 'ACTIVA')->where('s.area_sembrada_ha', '>', 0);
@@ -60,6 +69,9 @@ class ReporteService
         return $q->select('ep.id as etapa_id', 'ep.nombre as etapa')->selectRaw('COUNT(DISTINCT s.id) AS cantidad_secciones, COUNT(up.id) AS cantidad_unidades_productivas, ROUND(COALESCE(SUM(up.area_sembrada_ha),0),4) AS area_sembrada_ha')->groupBy('ep.id', 'ep.nombre', 'ep.orden')->orderBy('ep.orden')->get();
     }
 
+    /**
+     * Construye el resumen estructural y productivo de una finca o un lote.
+     */
     public function summary(string $resource, int $id): array
     {
         $agro = app(AgricolaService::class);

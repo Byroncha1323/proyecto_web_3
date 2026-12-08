@@ -1,6 +1,6 @@
 # Diagrama entidad relación
 
-El esquema corresponde a las siete tablas creadas por las [migraciones Laravel](../database/migrations/2026_12_08_000001_create_agricultural_tables.php). Los campos de área usan DECIMAL(14,4) y se expresan en hectáreas. SQLite aplica su afinidad numérica; las reglas y el redondeo se validan en la API.
+El esquema corresponde a las siete tablas de negocio más la tabla `personal_access_tokens` de Laravel Sanctum, creadas por las [migraciones Laravel](../database/migrations/2026_12_08_000001_create_agricultural_tables.php). Los campos de área usan DECIMAL(14,4) y se expresan en hectáreas. SQLite aplica su afinidad numérica; las reglas y el redondeo se validan en la API.
 
 ![Diagrama entidad relación](diagrama_er.svg)
 
@@ -14,6 +14,19 @@ erDiagram
     secciones ||--o{ historial_etapas : conserva
     etapas_productivas ||--o{ historial_etapas : identifica
     usuarios o|--o{ historial_etapas : registra
+    usuarios ||--o{ personal_access_tokens : posee
+    personal_access_tokens {
+        INTEGER id PK
+        TEXT tokenable_type
+        INTEGER tokenable_id FK
+        TEXT name
+        TEXT token UK
+        TEXT abilities
+        TIMESTAMP last_used_at
+        TIMESTAMP expires_at
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
     usuarios {
         INTEGER id PK
         TEXT nombre

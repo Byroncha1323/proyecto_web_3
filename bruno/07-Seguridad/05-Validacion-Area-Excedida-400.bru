@@ -1,0 +1,24 @@
+meta {
+  name: 05 Validacion 400 Area Excedida
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/api/secciones/1/areas
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "area_preparada_ha": 50
+  }
+}
+
+tests {
+  test("Debe devolver 400 cuando la distribucion supera el area total", function() {
+    expect(res.status).to.equal(400);
+    expect(res.body.error.code).to.equal("AREA_DISTRIBUTION_EXCEEDED");
+  });
+}

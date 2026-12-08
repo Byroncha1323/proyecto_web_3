@@ -1,0 +1,24 @@
+meta {
+  name: 06 Validacion 400 Siembra Menor a Unidades
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/api/secciones/1/areas
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "area_sembrada_ha": 1
+  }
+}
+
+tests {
+  test("Debe devolver 400 cuando la siembra es menor al area de unidades activas", function() {
+    expect(res.status).to.equal(400);
+    expect(res.body.error.code).to.equal("SEMBRADA_BELOW_UNIDADES");
+  });
+}

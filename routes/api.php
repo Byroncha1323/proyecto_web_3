@@ -4,12 +4,17 @@ use App\Http\Controllers\AgricolaController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
+// Rutas públicas de salud y autenticación
 Route::get('health', fn () => response()->json(['ok' => true, 'service' => 'API REST Control Agrícola de Piña', 'version' => '2.0.0', 'framework' => 'Laravel', 'timestamp' => now()->toISOString()]));
 Route::post('auth/login', [AuthController::class, 'login'])->middleware('api.limit:login');
-Route::middleware(['token', 'api.limit'])->group(function () {
+
+// Rutas protegidas por Sanctum, usuario activo y rate limiting
+Route::middleware(['auth:sanctum', 'active.user', 'api.limit'])->group(function () {
+    Route::post('auth/logout', [AuthController::class, 'logout']);
     Route::get('auth/me', [AuthController::class, 'me']);
     Route::get('auth/usuarios', [AuthController::class, 'users'])->middleware('role:ADMIN');
     Route::post('auth/register', [AuthController::class, 'register'])->middleware('role:ADMIN');
+    // CRUD jerárquico (RF-01, RF-02, RF-03, RF-05) con autorización por rol
     foreach (['fincas', 'lotes', 'secciones', 'etapas-productivas'] as $resource) {
         $writers = in_array($resource, ['fincas', 'etapas-productivas']) ? 'role:ADMIN' : 'role:ADMIN,OPERADOR';
         Route::get($resource, [AgricolaController::class, 'index']);
@@ -18,6 +23,7 @@ Route::middleware(['token', 'api.limit'])->group(function () {
         Route::match(['put', 'patch'], $resource.'/{id}', [AgricolaController::class, 'update'])->middleware($writers);
         Route::delete($resource.'/{id}', [AgricolaController::class, 'destroy'])->middleware('role:ADMIN');
     }
+    // Consultas jerárquicas, áreas (RF-04), etapas, unidades productivas (RF-05) y reportes (RF-06)
     Route::get('fincas/{id}/lotes', [AgricolaController::class, 'children']);
     Route::post('fincas/{id}/lotes', [AgricolaController::class, 'storeLot'])->middleware('role:ADMIN,OPERADOR');
     Route::get('lotes/{id}/secciones', [AgricolaController::class, 'children']);

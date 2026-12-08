@@ -30,7 +30,8 @@ Otros errores usan la misma estructura `error.code` y `error.message`; pueden in
 | Método | Ruta | Permiso | Uso |
 |---|---|---|---|
 | GET | `/api/health` | Público | Estado del servidor |
-| POST | `/api/auth/login` | Público | Emitir JWT |
+| POST | `/api/auth/login` | Público | Emitir token Sanctum |
+| POST | `/api/auth/logout` | Todos | Revocar token Sanctum actual |
 | POST | `/api/auth/register` | ADMIN | Crear usuario y asignar rol |
 | GET | `/api/auth/me` | Todos | Usuario actual |
 | GET | `/api/auth/usuarios` | ADMIN | Lista sin hashes de contraseña |

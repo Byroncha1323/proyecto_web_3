@@ -14,7 +14,7 @@
 
   <rect x="0" y="0" width="1480" height="74" fill="#0F172A"/>
   <text x="45" y="34" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Diagrama Entidad-Relación (DER) — Sistema de Control Agrícola de Piña</text>
-  <text x="45" y="56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#94A3B8">SQLite mediante PDO y Laravel · 7 Tablas Relacionales · Integridad Referencial (PRAGMA foreign_keys = ON) · Notación Crow's Foot</text>
+  <text x="45" y="56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#94A3B8">SQLite mediante PDO y Laravel · 7 Tablas de Negocio + personal_access_tokens (Sanctum) · Integridad Referencial (PRAGMA foreign_keys = ON)</text>
 
   <rect x="1035" y="22" width="132" height="28" rx="6" fill="#0F766E"/>
   <text x="1101" y="40" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FFFFFF">Estructura Física</text>
@@ -318,7 +318,7 @@
         <rect x="45" y="395" width="400" height="238" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
         <path d="M 45 405 Q 45 395 55 395 L 435 395 Q 445 395 445 405 L 445 443 L 45 443 Z" fill="#4338CA"/>
         <text x="61" y="418" font-family="Consolas, 'Courier New', monospace" font-size="15" font-weight="700" fill="#FFFFFF">usuarios</text>
-        <text x="61" y="435" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#E2E8F0">RNF · Autenticación JWT y roles RBAC</text>
+        <text x="61" y="435" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#E2E8F0">RNF · Autenticación Sanctum y roles RBAC</text>
         
         
         
@@ -591,6 +591,6 @@
     <text x="65" y="997" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Reglas de Integridad en Esquema (migraciones Laravel) y Capa de Servicios:</text>
     <text x="65" y="1019" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#334155">• PK = Clave Primaria Autoincremental   |   FK = Clave Foránea (ON DELETE RESTRICT; registrado_por usa ON DELETE SET NULL)   |   UK = Unicidad simple o compuesta   |   * = NOT NULL</text>
     <text x="65" y="1038" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#334155">• Exclusión mutua de áreas en secciones: la API valida sin_preparar + preparada + sembrada + disponible &lt;= area_total_ha evitando doble contabilidad.</text>
-    <text x="65" y="1056" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#334155">• Coherencia jerárquica y productiva: ∑ lotes activos &lt;= finca · ∑ secciones activas &lt;= lote · ∑ unidades activas &lt;= area_sembrada_ha (&gt; 0) · Historial atómico (DB::transaction).</text>
+    <text x="65" y="1056" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#334155">• Coherencia jerárquica: ∑ lotes &lt;= finca · ∑ secciones &lt;= lote · ∑ unidades &lt;= area_sembrada_ha · Historial atómico (DB::transaction) · Tokens en personal_access_tokens (Sanctum).</text>
   </g>
 </svg>

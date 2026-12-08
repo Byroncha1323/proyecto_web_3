@@ -24,7 +24,7 @@ script:post-response {
 }
 
 tests {
-  test("Login exitoso devuelve token JWT", function() {
+  test("Login exitoso devuelve token Sanctum", function() {
     expect(res.status).to.equal(200);
     expect(res.body.data.token).to.be.a("string");
   });

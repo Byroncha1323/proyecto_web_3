@@ -4,6 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * Subdivisión productiva sembrada dentro de una sección con su etapa vigente (RF-05).
+ */
 class UnidadProductiva extends Model
 {
     protected $table = 'unidades_productivas';

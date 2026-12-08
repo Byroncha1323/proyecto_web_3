@@ -6,6 +6,9 @@ use App\Exceptions\ApiException;
 use App\Models\UnidadProductiva;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * Gestiona unidades productivas sembradas y transiciones atómicas de etapas con historial (RF-05).
+ */
 class UnidadService
 {
     public function __construct(private AgricolaService $agro) {}
@@ -51,6 +54,9 @@ class UnidadService
         return $query->where('estado', $state)->orderBy('id')->get()->map(fn ($u) => $this->format($u));
     }
 
+    /**
+     * Registra una unidad productiva sobre área ya sembrada y crea su primer historial en transacción.
+     */
     public function create(array $data, int $userId): array
     {
         return DB::transaction(function () use ($data, $userId) {
@@ -74,6 +80,9 @@ class UnidadService
         });
     }
 
+    /**
+     * Cambia la etapa vigente cerrando el historial anterior y abriendo el nuevo dentro de una transacción.
+     */
     public function change(mixed $id, array $data, int $userId): array
     {
         return DB::transaction(function () use ($id, $data, $userId) {

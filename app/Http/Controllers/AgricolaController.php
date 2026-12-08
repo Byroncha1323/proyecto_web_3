@@ -8,6 +8,9 @@ use App\Services\Rules;
 use App\Services\UnidadService;
 use Illuminate\Http\Request;
 
+/**
+ * Controlador REST unificado para fincas, lotes, secciones, áreas, etapas, unidades y reportes (RF-01 a RF-06).
+ */
 class AgricolaController extends Controller
 {
     public function __construct(private AgricolaService $agro, private UnidadService $units, private ReporteService $reports) {}
@@ -17,6 +20,9 @@ class AgricolaController extends Controller
         return $r->segment(2);
     }
 
+    /**
+     * Estandariza la respuesta JSON exitosa con metadatos de lista y mensaje en mutaciones.
+     */
     private function ok($data, int $status = 200, bool $list = false)
     {
         return response()->json(['ok' => true, ...(! request()->isMethod('GET') ? ['message' => 'Operación realizada correctamente.'] : []), ...($list ? ['total' => count($data)] : []), 'data' => $data], $status);
@@ -71,6 +77,9 @@ class AgricolaController extends Controller
         return $this->ok($this->agro->areas($id));
     }
 
+    /**
+     * Redistribuye las cuatro categorías de área de una sección sin duplicar superficies (RF-04).
+     */
     public function updateAreas(Request $r, string $id)
     {
         $this->agro->save('secciones', array_intersect_key($r->all(), array_flip(AgricolaService::AREAS)), $id);
@@ -141,6 +150,9 @@ class AgricolaController extends Controller
         return $this->ok(['etapa' => $stage, 'total_secciones' => $sections->count(), 'total_unidades_productivas' => $units->count(), 'area_total_etapa_ha' => round($units->sum('area_sembrada_ha'), 4), 'secciones' => $sections]);
     }
 
+    /**
+     * Ejecuta el reporte consolidado solicitado (RF-06).
+     */
     public function report(Request $r, string $report)
     {
         $data = match ($report) {

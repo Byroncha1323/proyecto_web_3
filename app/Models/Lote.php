@@ -4,6 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * Representa una división física (lote) perteneciente a una finca (RF-02).
+ */
 class Lote extends Model
 {
     protected $table = 'lotes';

@@ -9,12 +9,18 @@ use App\Models\Lote;
 use App\Models\Seccion;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * Servicio de dominio para la jerarquía agrícola (RF-01 a RF-04) y catálogo de etapas (RF-05).
+ */
 class AgricolaService
 {
     public const MODELS = ['fincas' => Finca::class, 'lotes' => Lote::class, 'secciones' => Seccion::class, 'etapas-productivas' => EtapaProductiva::class];
 
     public const AREAS = ['area_sin_preparar_ha', 'area_preparada_ha', 'area_sembrada_ha', 'area_disponible_ha'];
 
+    /**
+     * Busca un recurso por ID validado y lanza 404 con código específico si no existe.
+     */
     public function find(string $resource, mixed $id)
     {
         $model = self::MODELS[$resource];
@@ -28,6 +34,9 @@ class AgricolaService
         return $row;
     }
 
+    /**
+     * Lista recursos aplicando filtros de estado, jerarquía y condición productiva.
+     */
     public function listing(string $resource, array $filters)
     {
         $model = self::MODELS[$resource];
@@ -66,6 +75,9 @@ class AgricolaService
         return $resource === 'etapas-productivas' ? $query->orderBy('orden')->orderBy('id')->get() : $query->orderBy('id')->get();
     }
 
+    /**
+     * Crea o actualiza un recurso validando jerarquía activa, capacidad disponible y unicidad de código/nombre.
+     */
     public function save(string $resource, array $payload, mixed $id = null)
     {
         return DB::transaction(function () use ($resource, $payload, $id) {
@@ -167,6 +179,9 @@ class AgricolaService
         });
     }
 
+    /**
+     * Realiza el borrado lógico cambiando el estado a INACTIVO/INACTIVA sin perder historial.
+     */
     public function deactivate(string $resource, mixed $id)
     {
         $this->find($resource, $id);
@@ -174,6 +189,9 @@ class AgricolaService
         return $this->save($resource, ['estado' => $resource === 'lotes' ? 'INACTIVO' : 'INACTIVA'], $id);
     }
 
+    /**
+     * Devuelve la distribución de áreas en hectáreas y el remanente sin clasificar de una sección.
+     */
     public function areas(mixed $id): array
     {
         $s = $this->find('secciones', $id);

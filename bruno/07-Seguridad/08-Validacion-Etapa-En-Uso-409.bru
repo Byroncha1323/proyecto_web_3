@@ -1,0 +1,18 @@
+meta {
+  name: 08 Validacion 409 Etapa En Uso
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}/api/etapas-productivas/4
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("Debe devolver 409 al intentar desactivar una etapa en uso", function() {
+    expect(res.status).to.equal(409);
+    expect(res.body.error.code).to.equal("ETAPA_IN_USE");
+  });
+}

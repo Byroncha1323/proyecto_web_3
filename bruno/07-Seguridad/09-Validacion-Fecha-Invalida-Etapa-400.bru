@@ -1,0 +1,26 @@
+meta {
+  name: 09 Validacion 400 Fecha Invalida en Cambio de Etapa
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{baseUrl}}/api/unidades-productivas/1/etapa
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "etapa_id": 5,
+    "fecha_cambio": "2020-01-01",
+    "observaciones": "Fecha anterior a la etapa vigente"
+  }
+}
+
+tests {
+  test("Debe devolver 400 cuando la fecha precede al inicio de la etapa vigente", function() {
+    expect(res.status).to.equal(400);
+    expect(res.body.error.code).to.equal("INVALID_DATE_RANGE");
+  });
+}

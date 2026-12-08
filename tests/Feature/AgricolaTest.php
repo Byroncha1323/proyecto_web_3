@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use Firebase\JWT\JWT;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -15,7 +14,7 @@ class AgricolaTest extends TestCase
     {
         parent::setUp();
         $this->seed();
-        config(['agro.jwt_secret' => str_repeat('test-key-', 8), 'agro.max_requests' => 1000, 'agro.auth_max_requests' => 1000]);
+        config(['agro.max_requests' => 1000, 'agro.auth_max_requests' => 1000]);
     }
 
     private function login(string $role = 'admin'): string
@@ -42,11 +41,17 @@ class AgricolaTest extends TestCase
     {
         $this->getJson('/api/fincas')->assertUnauthorized()->assertJsonPath('error.code', 'UNAUTHENTICATED');
         $this->withToken('false')->getJson('/api/fincas')->assertUnauthorized()->assertJsonPath('error.code', 'INVALID_TOKEN');
-        $expired = JWT::encode(['sub' => 1, 'exp' => time() - 100], config('agro.jwt_secret'), 'HS256');
-        $this->withToken($expired)->getJson('/api/fincas')->assertUnauthorized();
         $token = $this->login();
+        DB::table('personal_access_tokens')->update(['expires_at' => now()->subMinutes(5)]);
+        $this->withToken($token)->getJson('/api/fincas')->assertUnauthorized()->assertJsonPath('error.code', 'INVALID_TOKEN');
+        $activeToken = $this->login();
+        $secondToken = $this->login();
+        $this->withToken($activeToken)->postJson('/api/auth/logout')->assertOk();
+        $this->withToken($activeToken)->getJson('/api/fincas')->assertUnauthorized();
+        $this->withToken($secondToken)->getJson('/api/fincas')->assertOk();
+        $token2 = $this->login();
         DB::table('usuarios')->where('id', 1)->update(['activo' => 0]);
-        $this->withToken($token)->getJson('/api/fincas')->assertUnauthorized();
+        $this->withToken($token2)->getJson('/api/fincas')->assertUnauthorized();
     }
 
     public function test_three_roles_authenticate_and_profile_hides_hash(): void

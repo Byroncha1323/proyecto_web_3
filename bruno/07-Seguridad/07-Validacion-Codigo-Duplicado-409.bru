@@ -1,0 +1,27 @@
+meta {
+  name: 07 Validacion 409 Codigo Duplicado
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/fincas
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "codigo": "FIN-001",
+    "nombre": "Finca Duplicada",
+    "ubicacion": "San Carlos",
+    "area_total_ha": 10
+  }
+}
+
+tests {
+  test("Debe devolver 409 cuando el codigo de finca ya existe", function() {
+    expect(res.status).to.equal(409);
+    expect(res.body.error.code).to.equal("DUPLICATE_CODE");
+  });
+}

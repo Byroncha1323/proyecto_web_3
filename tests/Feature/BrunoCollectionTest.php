@@ -12,7 +12,7 @@ class BrunoCollectionTest extends TestCase
     public function test_collection_examples_run_in_order_against_laravel(): void
     {
         $this->seed();
-        config(['agro.jwt_secret' => str_repeat('bruno-test-', 8), 'agro.max_requests' => 1000, 'agro.auth_max_requests' => 1000]);
+        config(['agro.max_requests' => 1000, 'agro.auth_max_requests' => 1000]);
         $variables = ['baseUrl' => ''];
         $files = glob(base_path('bruno/*/*.bru'));
         $files = array_filter($files, fn ($file) => basename($file) !== 'folder.bru' && basename(dirname($file)) !== 'environments');

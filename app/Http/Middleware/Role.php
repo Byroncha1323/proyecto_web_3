@@ -6,6 +6,9 @@ use App\Exceptions\ApiException;
 use Closure;
 use Illuminate\Http\Request;
 
+/**
+ * Autoriza el acceso únicamente si el rol del usuario coincide con los roles permitidos (RBAC).
+ */
 class Role
 {
     public function handle(Request $request, Closure $next, string ...$roles)
