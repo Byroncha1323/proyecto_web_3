@@ -13,7 +13,7 @@
 
   <rect x="0" y="0" width="1360" height="68" fill="#0F172A"/>
   <text x="40" y="31" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">Arquitectura en Capas y Pipeline de Seguridad — API REST Control Agrícola de Piña</text>
-  <text x="40" y="52" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" fill="#94A3B8">Node.js + Express + SQLite Nativo · Autenticación JWT · Autorización RBAC · API Rate Limiting · Transacciones Atómicas</text>
+  <text x="40" y="52" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" fill="#94A3B8">PHP + Laravel + SQLite · Autenticación JWT · Autorización RBAC · API Rate Limiting · Transacciones Atómicas</text>
 
   <!-- 1. Clientes HTTP -->
   <g filter="url(#shadow)">
@@ -26,8 +26,8 @@
     <text x="132" y="218" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">59 solicitudes HTTP (01..07)</text>
 
     <rect x="52" y="258" width="161" height="68" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
-    <text x="132" y="284" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Suite node:test</text>
-    <text x="132" y="304" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">30 pruebas en :memory:</text>
+    <text x="132" y="284" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Suite PHPUnit</text>
+    <text x="132" y="304" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">20 pruebas en :memory:</text>
 
     <rect x="52" y="344" width="161" height="68" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
     <text x="132" y="370" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Apps Externas / cURL</text>
@@ -46,21 +46,21 @@
     <text x="417" y="136" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Middlewares de Seguridad</text>
 
     <rect x="298" y="168" width="239" height="58" rx="8" fill="#EEF2FF" stroke="#C7D2FE"/>
-    <text x="417" y="191" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E1B4B">1. Helmet + CORS + JSON (1MB)</text>
-    <text x="417" y="211" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#4338CA">Cabeceras seguras y parseo de cuerpo</text>
+    <text x="417" y="191" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E1B4B">1. Laravel HTTP + CORS + JSON</text>
+    <text x="417" y="211" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#4338CA">Procesamiento de solicitudes HTTP</text>
 
     <rect x="298" y="240" width="239" height="68" rx="8" fill="#EEF2FF" stroke="#C7D2FE"/>
-    <text x="417" y="263" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E1B4B">2. Rate Limiter (rateLimiter.js)</text>
-    <text x="417" y="282" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Clave por usuario (user:sub) o IP cliente</text>
-    <text x="417" y="298" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#DC2626">Exceso → 429 RATE_LIMIT_EXCEEDED</text>
+    <text x="417" y="263" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E1B4B">2. AuthenticateToken</text>
+    <text x="417" y="282" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Firma JWT, caducidad y usuario activo</text>
+    <text x="417" y="298" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#DC2626">Fallo → 401 UNAUTHENTICATED</text>
 
     <rect x="298" y="322" width="239" height="68" rx="8" fill="#EEF2FF" stroke="#C7D2FE"/>
-    <text x="417" y="345" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E1B4B">3. Autenticación (auth.js)</text>
-    <text x="417" y="364" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Verifica firma JWT y usuario activo = 1</text>
-    <text x="417" y="380" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#DC2626">Fallo → 401 UNAUTHENTICATED</text>
+    <text x="417" y="345" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E1B4B">3. ApiLimit (RateLimiter)</text>
+    <text x="417" y="364" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Usuario autenticado; login por IP</text>
+    <text x="417" y="380" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#DC2626">Exceso → 429 RATE_LIMIT_EXCEEDED</text>
 
     <rect x="298" y="404" width="239" height="76" rx="8" fill="#EEF2FF" stroke="#C7D2FE"/>
-    <text x="417" y="426" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E1B4B">4. Autorización RBAC (authorize.js)</text>
+    <text x="417" y="426" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E1B4B">4. Role (ADMIN / OPERADOR)</text>
     <text x="417" y="445" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">ADMIN | OPERADOR | CONSULTA</text>
     <text x="417" y="464" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#DC2626">Sin rol → 403 FORBIDDEN</text>
   </g>
@@ -71,7 +71,7 @@
   <g filter="url(#shadow)">
     <rect x="605" y="110" width="235" height="390" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5"/>
     <path d="M 605 122 Q 605 110 617 110 L 828 110 Q 840 110 840 122 L 840 152 L 605 152 Z" fill="#0F766E"/>
-    <text x="722" y="136" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Rutas Express (/api/*)</text>
+    <text x="722" y="136" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Rutas Laravel (/api/*)</text>
 
     <rect x="622" y="168" width="201" height="40" rx="6" fill="#F0FDFA" stroke="#99F6E4"/>
     <text x="722" y="193" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#115E59">/api/auth</text>
@@ -110,13 +110,13 @@
 
     <rect x="906" y="254" width="213" height="72" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
     <text x="1012" y="277" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">4 Áreas Excluyentes (ha)</text>
-    <text x="1012" y="296" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Sin doble contabilidad (roundHa)</text>
+    <text x="1012" y="296" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Sin duplicación; cuatro decimales</text>
     <text x="1012" y="313" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Sembrada ≥ Unidades activas</text>
 
     <rect x="906" y="340" width="213" height="74" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
     <text x="1012" y="363" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Producción Transaccional</text>
     <text x="1012" y="382" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Exige area_sembrada_ha &gt; 0</text>
-    <text x="1012" y="399" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">runInTransaction (cierra/abre)</text>
+    <text x="1012" y="399" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">DB::transaction (cierra/abre)</text>
 
     <rect x="906" y="428" width="213" height="56" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
     <text x="1012" y="451" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Consolidación RF-06</text>
@@ -129,28 +129,28 @@
   <g filter="url(#shadow)">
     <rect x="1185" y="110" width="140" height="390" rx="12" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5"/>
     <path d="M 1185 122 Q 1185 110 1197 110 L 1313 110 Q 1325 110 1325 122 L 1325 152 L 1185 152 Z" fill="#B45309"/>
-    <text x="1255" y="136" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">SQLite Nativo</text>
+    <text x="1255" y="136" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">SQLite</text>
 
-    <text x="1255" y="190" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#78350F">node:sqlite</text>
-    <text x="1255" y="212" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">pina_agro.db</text>
+    <text x="1255" y="190" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#78350F">PDO SQLite</text>
+    <text x="1255" y="212" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">laravel.sqlite</text>
 
     <line x1="1202" y1="232" x2="1308" y2="232" stroke="#FDE68A" stroke-width="1.5"/>
     <text x="1255" y="258" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#334155">7 Tablas</text>
-    <text x="1255" y="282" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#334155">6 Índices SQL</text>
+    <text x="1255" y="282" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Índices de unicidad</text>
     <text x="1255" y="306" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Foreign Keys ON</text>
     <text x="1255" y="330" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#334155">CHECK Constraints</text>
-    <text x="1255" y="354" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#334155">BEGIN IMMEDIATE</text>
+    <text x="1255" y="354" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Transacciones Laravel</text>
 
     <rect x="1199" y="388" width="112" height="88" rx="8" fill="#FEF3C7" stroke="#F59E0B"/>
-    <text x="1255" y="414" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#92400E">schema.sql</text>
-    <text x="1255" y="436" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#92400E">seed.sql</text>
-    <text x="1255" y="458" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#78350F">db:init / reset</text>
+    <text x="1255" y="414" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#92400E">migrations</text>
+    <text x="1255" y="436" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#92400E">DatabaseSeeder</text>
+    <text x="1255" y="458" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#78350F">artisan migrate --seed</text>
   </g>
 
   <!-- Bottom Centralized Error Handler Bar -->
   <g filter="url(#shadow)">
     <rect x="280" y="535" width="855" height="72" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
-    <text x="707" y="562" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#991B1B">Manejo Centralizado de Errores (errorHandler.js + ApiError.js) — Formato JSON Uniforme { ok: false, error: { code, message } }</text>
-    <text x="707" y="586" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#7F1D1D">400 VALIDATION / AREA_CONFLICT  ·  401 UNAUTHENTICATED  ·  403 FORBIDDEN  ·  404 NOT_FOUND  ·  409 DUPLICATE / IN_USE  ·  429 RATE_LIMIT</text>
+    <text x="707" y="562" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#991B1B">Manejo Centralizado de Errores (bootstrap/app.php + ApiException) — Formato JSON Uniforme { ok: false, error: { code, message } }</text>
+    <text x="707" y="586" text-anchor="middle" font-family="Consolas, monospace" font-size="10.3" fill="#7F1D1D">400 VALIDATION / AREA_CONFLICT  ·  401 UNAUTHENTICATED  ·  403 FORBIDDEN  ·  404 NOT_FOUND  ·  409 DUPLICATE / IN_USE  ·  429 RATE_LIMIT</text>
   </g>
 </svg>

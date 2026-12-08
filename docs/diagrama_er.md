@@ -1,12 +1,8 @@
 # Diagrama entidad relación
 
-El esquema corresponde a las siete tablas definidas en [database/schema.sql](../database/schema.sql). Todos los campos de superficie se expresan en hectáreas (`REAL`, redondeados a 4 decimales).
+El esquema corresponde a las siete tablas creadas por las [migraciones Laravel](../database/migrations/2026_12_08_000001_create_agricultural_tables.php). Los campos de área usan DECIMAL(14,4) y se expresan en hectáreas. SQLite aplica su afinidad numérica; las reglas y el redondeo se validan en la API.
 
-## Vista gráfica (Crow's Foot)
-
-![Diagrama Entidad-Relación del Sistema Agrícola de Piña](diagrama_er.svg)
-
-## Definición en Mermaid (`erDiagram`)
+![Diagrama entidad relación](diagrama_er.svg)
 
 ```mermaid
 erDiagram
@@ -25,39 +21,39 @@ erDiagram
         TEXT password_hash
         TEXT rol
         INTEGER activo
-        TEXT fecha_registro
+        TIMESTAMP fecha_registro
     }
     fincas {
         INTEGER id PK
         TEXT codigo UK
         TEXT nombre
         TEXT ubicacion
-        REAL area_total_ha
+        DECIMAL area_total_ha
         TEXT estado
-        TEXT fecha_registro
+        TIMESTAMP fecha_registro
     }
     lotes {
         INTEGER id PK
         INTEGER finca_id FK
         TEXT codigo
         TEXT nombre
-        REAL area_total_ha
+        DECIMAL area_total_ha
         TEXT estado
-        TEXT fecha_registro
+        TIMESTAMP fecha_registro
     }
     secciones {
         INTEGER id PK
         INTEGER lote_id FK
         TEXT codigo
         TEXT nombre
-        REAL area_total_ha
-        REAL area_sin_preparar_ha
-        REAL area_preparada_ha
-        REAL area_sembrada_ha
-        REAL area_disponible_ha
+        DECIMAL area_total_ha
+        DECIMAL area_sin_preparar_ha
+        DECIMAL area_preparada_ha
+        DECIMAL area_sembrada_ha
+        DECIMAL area_disponible_ha
         TEXT estado_utilizacion
         TEXT estado
-        TEXT fecha_registro
+        TIMESTAMP fecha_registro
     }
     etapas_productivas {
         INTEGER id PK
@@ -66,30 +62,30 @@ erDiagram
         INTEGER orden
         INTEGER duracion_estimada_dias
         TEXT estado
-        TEXT fecha_registro
+        TIMESTAMP fecha_registro
     }
     unidades_productivas {
         INTEGER id PK
         INTEGER seccion_id FK
         INTEGER etapa_actual_id FK
         TEXT codigo
-        REAL area_sembrada_ha
-        TEXT fecha_siembra
+        DECIMAL area_sembrada_ha
+        DATE fecha_siembra
         TEXT observaciones
         TEXT estado
-        TEXT fecha_registro
+        TIMESTAMP fecha_registro
     }
     historial_etapas {
         INTEGER id PK
         INTEGER unidad_productiva_id FK
         INTEGER seccion_id FK
         INTEGER etapa_id FK
-        TEXT fecha_inicio
-        TEXT fecha_fin
+        DATE fecha_inicio
+        DATE fecha_fin
         TEXT observaciones
         TEXT estado_registro
         INTEGER registrado_por FK
-        TEXT fecha_registro
+        TIMESTAMP fecha_registro
     }
 ```
 

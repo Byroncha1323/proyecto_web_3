@@ -1,0 +1,313 @@
+{
+  "etapas_productivas": [
+    {
+      "id": 1,
+      "nombre": "Preparación del terreno",
+      "descripcion": "Subsoleo, rastra, encamado y drenaje previo a la siembra",
+      "orden": 1,
+      "duracion_estimada_dias": 30,
+      "estado": "ACTIVA",
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 2,
+      "nombre": "Siembra",
+      "descripcion": "Plantación de corona o colino de piña MD2 en camas preparadas",
+      "orden": 2,
+      "duracion_estimada_dias": 15,
+      "estado": "ACTIVA",
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 3,
+      "nombre": "Desarrollo vegetativo",
+      "descripcion": "Crecimiento foliar y radicular de la planta previo a inducción",
+      "orden": 3,
+      "duracion_estimada_dias": 180,
+      "estado": "ACTIVA",
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 4,
+      "nombre": "Inducción floral",
+      "descripcion": "Aplicación de tratamiento de forzado floral (etileno/carburo)",
+      "orden": 4,
+      "duracion_estimada_dias": 20,
+      "estado": "ACTIVA",
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 5,
+      "nombre": "Floración",
+      "descripcion": "Aparición de inflorescencia y desarrollo inicial de brácteas",
+      "orden": 5,
+      "duracion_estimada_dias": 35,
+      "estado": "ACTIVA",
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 6,
+      "nombre": "Desarrollo del fruto",
+      "descripcion": "Llenado y crecimiento del fruto hasta tamaño comercial",
+      "orden": 6,
+      "duracion_estimada_dias": 90,
+      "estado": "ACTIVA",
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 7,
+      "nombre": "Maduración",
+      "descripcion": "Cambio de color, acumulación de grados Brix y madurez fisiológica",
+      "orden": 7,
+      "duracion_estimada_dias": 25,
+      "estado": "ACTIVA",
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 8,
+      "nombre": "Cosecha",
+      "descripcion": "Recolección manual y traslado de fruta fresca a planta empacadora",
+      "orden": 8,
+      "duracion_estimada_dias": 20,
+      "estado": "ACTIVA",
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 9,
+      "nombre": "Renovación o preparación para un nuevo ciclo",
+      "descripcion": "Incorporación de rastrojo y acondicionamiento para ciclo siguiente",
+      "orden": 9,
+      "duracion_estimada_dias": 45,
+      "estado": "ACTIVA",
+      "fecha_registro": "2026-12-08 06:40:24"
+    }
+  ],
+  "fincas": [
+    {
+      "id": 1,
+      "codigo": "FIN-001",
+      "nombre": "Finca La Piñera Dorada",
+      "ubicacion": "Pital, San Carlos, Alajuela, Costa Rica",
+      "area_total_ha": 120.0,
+      "estado": "ACTIVA",
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 2,
+      "codigo": "FIN-002",
+      "nombre": "Finca El Valle Tropical",
+      "ubicacion": "Upala, Alajuela, Costa Rica",
+      "area_total_ha": 85.0,
+      "estado": "ACTIVA",
+      "fecha_registro": "2026-12-08 06:40:24"
+    }
+  ],
+  "lotes": [
+    {
+      "id": 1,
+      "finca_id": 1,
+      "codigo": "LOT-01",
+      "nombre": "Lote Norte - Sector A",
+      "area_total_ha": 40.0,
+      "estado": "ACTIVO",
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 2,
+      "finca_id": 1,
+      "codigo": "LOT-02",
+      "nombre": "Lote Sur - Sector B",
+      "area_total_ha": 35.0,
+      "estado": "ACTIVO",
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 3,
+      "finca_id": 2,
+      "codigo": "LOT-01",
+      "nombre": "Lote Principal Upala",
+      "area_total_ha": 50.0,
+      "estado": "ACTIVO",
+      "fecha_registro": "2026-12-08 06:40:24"
+    }
+  ],
+  "secciones": [
+    {
+      "id": 1,
+      "lote_id": 1,
+      "codigo": "SEC-01",
+      "nombre": "Sección Norte 1",
+      "area_total_ha": 15.0,
+      "area_sin_preparar_ha": 2.0,
+      "area_preparada_ha": 3.0,
+      "area_sembrada_ha": 8.0,
+      "area_disponible_ha": 2.0,
+      "estado_utilizacion": "MIXTA",
+      "estado": "ACTIVA",
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 2,
+      "lote_id": 1,
+      "codigo": "SEC-02",
+      "nombre": "Sección Norte 2",
+      "area_total_ha": 12.0,
+      "area_sin_preparar_ha": 0.0,
+      "area_preparada_ha": 6.0,
+      "area_sembrada_ha": 0.0,
+      "area_disponible_ha": 6.0,
+      "estado_utilizacion": "MIXTA",
+      "estado": "ACTIVA",
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 3,
+      "lote_id": 2,
+      "codigo": "SEC-03",
+      "nombre": "Sección Sur 1",
+      "area_total_ha": 20.0,
+      "area_sin_preparar_ha": 5.0,
+      "area_preparada_ha": 0.0,
+      "area_sembrada_ha": 10.0,
+      "area_disponible_ha": 5.0,
+      "estado_utilizacion": "MIXTA",
+      "estado": "ACTIVA",
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 4,
+      "lote_id": 3,
+      "codigo": "SEC-04",
+      "nombre": "Sección Upala 1",
+      "area_total_ha": 25.0,
+      "area_sin_preparar_ha": 0.0,
+      "area_preparada_ha": 0.0,
+      "area_sembrada_ha": 0.0,
+      "area_disponible_ha": 25.0,
+      "estado_utilizacion": "DISPONIBLE",
+      "estado": "ACTIVA",
+      "fecha_registro": "2026-12-08 06:40:24"
+    }
+  ],
+  "unidades_productivas": [
+    {
+      "id": 1,
+      "seccion_id": 1,
+      "etapa_actual_id": 3,
+      "codigo": "UP-SEC1-A",
+      "area_sembrada_ha": 5.0,
+      "fecha_siembra": "2026-06-15",
+      "observaciones": "Siembra temprana de variedad MD2",
+      "estado": "ACTIVA",
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 2,
+      "seccion_id": 1,
+      "etapa_actual_id": 6,
+      "codigo": "UP-SEC1-B",
+      "area_sembrada_ha": 3.0,
+      "fecha_siembra": "2026-03-10",
+      "observaciones": "Segunda subdivisión sembrada en SEC-01",
+      "estado": "ACTIVA",
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 3,
+      "seccion_id": 3,
+      "etapa_actual_id": 4,
+      "codigo": "UP-SEC3-A",
+      "area_sembrada_ha": 10.0,
+      "fecha_siembra": "2026-05-01",
+      "observaciones": "Bloque uniforme en inducción floral",
+      "estado": "ACTIVA",
+      "fecha_registro": "2026-12-08 06:40:24"
+    }
+  ],
+  "historial_etapas": [
+    {
+      "id": 1,
+      "unidad_productiva_id": 1,
+      "seccion_id": 1,
+      "etapa_id": 2,
+      "fecha_inicio": "2026-06-15",
+      "fecha_fin": "2026-06-30",
+      "observaciones": "Siembra completada sin contratiempos",
+      "estado_registro": "FINALIZADA",
+      "registrado_por": 1,
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 2,
+      "unidad_productiva_id": 1,
+      "seccion_id": 1,
+      "etapa_id": 3,
+      "fecha_inicio": "2026-07-01",
+      "fecha_fin": null,
+      "observaciones": "Desarrollo vegetativo vigoroso",
+      "estado_registro": "ACTIVA",
+      "registrado_por": 1,
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 3,
+      "unidad_productiva_id": 2,
+      "seccion_id": 1,
+      "etapa_id": 2,
+      "fecha_inicio": "2026-03-10",
+      "fecha_fin": "2026-03-25",
+      "observaciones": "Siembra de lote secundario",
+      "estado_registro": "FINALIZADA",
+      "registrado_por": 1,
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 4,
+      "unidad_productiva_id": 2,
+      "seccion_id": 1,
+      "etapa_id": 3,
+      "fecha_inicio": "2026-03-26",
+      "fecha_fin": "2026-08-15",
+      "observaciones": "Crecimiento foliar completo",
+      "estado_registro": "FINALIZADA",
+      "registrado_por": 1,
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 5,
+      "unidad_productiva_id": 2,
+      "seccion_id": 1,
+      "etapa_id": 6,
+      "fecha_inicio": "2026-08-16",
+      "fecha_fin": null,
+      "observaciones": "Fruto en etapa de llenado",
+      "estado_registro": "ACTIVA",
+      "registrado_por": 1,
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 6,
+      "unidad_productiva_id": 3,
+      "seccion_id": 3,
+      "etapa_id": 2,
+      "fecha_inicio": "2026-05-01",
+      "fecha_fin": "2026-05-15",
+      "observaciones": "Siembra inicial sección sur",
+      "estado_registro": "FINALIZADA",
+      "registrado_por": 1,
+      "fecha_registro": "2026-12-08 06:40:24"
+    },
+    {
+      "id": 7,
+      "unidad_productiva_id": 3,
+      "seccion_id": 3,
+      "etapa_id": 4,
+      "fecha_inicio": "2026-10-20",
+      "fecha_fin": null,
+      "observaciones": "Forzado floral aplicado",
+      "estado_registro": "ACTIVA",
+      "registrado_por": 1,
+      "fecha_registro": "2026-12-08 06:40:24"
+    }
+  ]
+}

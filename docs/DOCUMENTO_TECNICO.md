@@ -4,13 +4,13 @@ La API administra fincas, lotes, secciones, áreas y etapas del cultivo de piña
 
 ## Arquitectura y persistencia
 
-![Arquitectura en Capas y Pipeline de Seguridad](diagrama_arquitectura.svg)
+![Arquitectura Laravel y seguridad](diagrama_arquitectura.svg)
 
-Se implementa una arquitectura modular en capas con Node.js, Express y SQLite nativo (`node:sqlite`). `src/app.js` configura la aplicación y los middlewares de seguridad; `src/routes` valida parámetros y permisos; `src/services` concentra las reglas de negocio, validaciones de capacidad y transacciones. Los errores operacionales devuelven un formato JSON uniforme y todas las consultas usan sentencias preparadas parametrizadas.
+La implementación utiliza Laravel 13 y PHP 8.3 o superior. `bootstrap/app.php` registra rutas, middleware y errores; `routes/api.php` define el contrato REST; los controladores reciben solicitudes; `app/Services` concentra reglas de negocio y reportes. Eloquent representa las siete entidades con relaciones y oculta los hashes de contraseñas. Query Builder utiliza parámetros para filtros y valores.
 
-Según la aclaración del docente, la referencia a JSON Server en el enunciado corresponde a la API y no debe utilizarse JSON Server. La solución utiliza Express para implementar los recursos, validaciones, transacciones, permisos e historial solicitados, con persistencia en SQLite. No requiere ejecutar un segundo servidor ni una base externa.
+El documento ITI621 Proyecto 01.docx define una API REST, sin especificar Laravel, su versión ni un motor de base de datos. Su apartado de endpoints incluye una referencia a JSON Server. La implementación usa Laravel por la indicación posterior del docente comunicada por el estudiante. Se conservan las rutas y el comportamiento de los 14 endpoints de ejemplo del documento; no se requiere un servidor adicional de API. La revisión cubre los requisitos escritos y la tecnología solicitada por el estudiante.
 
-`database/schema.sql` crea las siete tablas, índices, claves foráneas y restricciones. `src/db/init.js` crea usuarios con contraseñas bcrypt y carga `database/seed.sql` en una base nueva. El arranque no vuelve a insertar los datos de demostración si ya existe el catálogo. `db:reset` elimina la base indicada por `DB_PATH` y vuelve a crearla. El diagrama está en [diagrama_er.md](diagrama_er.md).
+Las migraciones de `database/migrations` crean las tablas y sus relaciones; `DatabaseSeeder` carga usuarios con bcrypt y `database/demo.json`. El seeder no repuebla ni modifica una base con usuarios o fincas existentes. Se utiliza SQLite en `database/laravel.sqlite`. Las migraciones usan Schema Builder; otros motores requieren configurar su conexión y verificarlos antes de usarlos. `php artisan migrate:fresh --seed` elimina las tablas de la conexión configurada y debe reservarse para reiniciar la demostración.
 
 ## Jerarquía y eliminación lógica
 
@@ -35,25 +35,24 @@ El estado de utilización se calcula con la distribución: un solo tipo positivo
 
 El catálogo contiene las nueve etapas de referencia y se administra por endpoints. Las unidades permiten superficies de una misma sección con distintas fechas de siembra y etapas. Para asociar una etapa se registra una unidad sobre área ya sembrada; si toda la sección tiene la misma etapa basta una unidad que abarque esa superficie. La suma de unidades activas no supera la superficie sembrada de la sección.
 
-Crear una unidad inserta su primer historial en una transacción. Cambiar de etapa cierra el registro vigente con fecha final y estado `FINALIZADA`, crea otro `ACTIVA` y actualiza la unidad dentro de una única transacción (`BEGIN IMMEDIATE ... COMMIT`). Cualquier error revierte todas las operaciones. Las fechas tienen formato `YYYY-MM-DD`, deben existir en el calendario y el cambio no puede preceder al inicio vigente. Se registran observaciones, usuario y fechas. La sección permite consultar las etapas de todas sus unidades y su historial conjunto. Las etapas en uso por unidades activas no se pueden desactivar mediante DELETE ni PATCH/PUT.
+Crear una unidad inserta su primer historial en una transacción. Cambiar de etapa cierra el registro vigente con fecha final y estado `FINALIZADA`, crea otro `ACTIVA` y actualiza la unidad dentro de una única transacción. Cualquier error revierte todas las operaciones. Las fechas tienen formato `YYYY-MM-DD`, deben existir en el calendario y el cambio no puede preceder al inicio vigente. Se registran observaciones, usuario y fechas. La sección permite consultar las etapas de todas sus unidades y su historial conjunto. Las etapas en uso por unidades activas no se pueden desactivar mediante DELETE ni PATCH/PUT.
 
 ```mermaid
 sequenceDiagram
-    participant C as Cliente (ADMIN / OPERADOR)
-    participant R as unidades.routes.js
-    participant S as unidades.service.js
-    participant DB as SQLite (runInTransaction)
-
-    C->>R: PATCH /api/unidades-productivas/:id/etapa
-    R->>S: cambiarEtapaUnidad(id, payload, userId)
-    S->>DB: Validar jerarquía activa, etapa activa y rango de fechas
-    S->>DB: BEGIN IMMEDIATE
-    S->>DB: UPDATE historial_etapas SET estado_registro='FINALIZADA', fecha_fin=?
-    S->>DB: INSERT INTO historial_etapas (..., estado_registro='ACTIVA')
-    S->>DB: UPDATE unidades_productivas SET etapa_actual_id=?
-    S->>DB: COMMIT
-    S-->>R: Unidad actualizada con nueva etapa vigente
-    R-->>C: 200 OK { ok: true, data }
+    participant C as Cliente
+    participant R as AgricolaController
+    participant S as UnidadService
+    participant DB as SQLite
+    C->>R: PATCH /api/unidades-productivas/{id}/etapa
+    R->>S: change(id, data, userId)
+    S->>DB: Validar jerarquía, etapa y fecha
+    S->>DB: DB::transaction
+    S->>DB: Cerrar historial vigente
+    S->>DB: Insertar nuevo historial
+    S->>DB: Actualizar etapa de unidad
+    S->>DB: Confirmar o revertir todas las escrituras
+    S-->>R: Unidad actualizada
+    R-->>C: 200 JSON
 ```
 
 ## Reportes
@@ -64,10 +63,41 @@ La producción por etapa suma áreas de unidades y cuenta secciones distintas po
 
 ## Autenticación, autorización y consumo
 
-El login valida contraseña bcrypt y emite JWT con caducidad configurable. `authenticate` verifica el token y el usuario activo (`401`). `authorize` verifica roles (`403`). ADMIN administra todo; OPERADOR gestiona lotes, secciones, áreas y unidades; CONSULTA solo consulta. Todas las rutas de negocio requieren token.
+El login valida contraseña bcrypt y emite JWT con caducidad configurable en `JWT_TTL` (minutos), firmado con HS256 mediante `firebase/php-jwt`. Solo se acepta ese algoritmo y se verifica la caducidad. Si `JWT_SECRET` está vacío se usa `APP_KEY`. `AuthenticateToken` verifica el token y el usuario activo (`401`). `Role` verifica roles (`403`). ADMIN administra todo; OPERADOR gestiona lotes, secciones, áreas y unidades; CONSULTA solo consulta. Todas las rutas de negocio requieren token.
 
-El límite general usa el usuario del JWT válido o la IP del cliente. El login tiene un límite adicional por IP. Los valores se configuran en `.env`; al excederlos se devuelve `429` con encabezados de límite y reintento. Los errores de validación, inexistencia y conflicto devuelven `400`, `404` y `409` respectivamente.
+El límite de las rutas de negocio usa el usuario autenticado. El login tiene un límite adicional por IP. Los límites usan el RateLimiter de Laravel y caché de archivos (caché en memoria en las pruebas). Los valores se configuran en `.env`; al excederlos se devuelve `429` con encabezados de límite y reintento. Los errores de validación, inexistencia y conflicto devuelven `400`, `404` y `409` respectivamente.
 
 ## Verificación y ejecución
 
-[README.md](../README.md) describe instalación, variables, arranque, ejemplos y uso de Bruno. `npm test` ejecuta todos los archivos `tests/*.test.js` sobre bases en memoria y puertos temporales, sin modificar la base de uso local. Las pruebas verifican CRUD, capacidades, distribución, subdivisiones, transacciones de historial, filtros, agregados conocidos, exclusión de inactivos, tokens, permisos y respuesta `429`.
+[README.md](../README.md) describe instalación, variables, arranque, ejemplos y uso de Bruno. `php artisan test` ejecuta los archivos de `tests/Feature` con el kernel HTTP de Laravel y bases SQLite en memoria, sin modificar la base de uso local. Las pruebas verifican CRUD, capacidades, distribución, subdivisiones, transacciones de historial, filtros, agregados conocidos, exclusión de inactivos, tokens, permisos y respuesta `429`.
+
+## Cobertura del enunciado
+
+Fuente revisada: **ITI621 Proyecto 01.docx**, apartados de alcance funcional, RF-01 a RF-06, endpoints esperados, requisitos no funcionales, entregables y evaluación. La tabla identifica la implementación de cada grupo de operaciones; los identificadores de las rutas son variables.
+
+| Requisito | Operaciones y evidencia |
+|---|---|
+| RF-01 Fincas | POST/GET `/api/fincas`, GET/PUT/PATCH/DELETE `/api/fincas/{id}` y GET `/api/fincas/{id}/lotes`. Almacena identificador, código, nombre, ubicación, hectáreas, estado y fecha. DELETE conserva el registro. |
+| RF-02 Lotes | POST `/api/fincas/{id}/lotes` o `/api/lotes`, GET `/api/lotes`, GET/PUT/PATCH/DELETE `/api/lotes/{id}`, GET `/api/lotes/{id}/secciones`. Guarda pertenencia a finca y valida capacidad. |
+| RF-03 Secciones | POST/GET `/api/secciones`, GET/PUT/PATCH/DELETE `/api/secciones/{id}`, GET `/api/secciones/{id}/areas` y filtros `condicion`, `fincaId`, `loteId`. Incluye estado de utilización y fecha. |
+| RF-04 Áreas | PATCH `/api/secciones/{id}/areas`; GET de distribución y subrutas `total`, `sin-preparar`, `preparada`, `sembrada`, `disponible`. GET `/api/lotes/{id}/resumen` y `/api/fincas/{id}/resumen` consolidan hectáreas. La suma clasificada nunca supera el total por las operaciones de la API. |
+| RF-05 Catálogo | POST/GET `/api/etapas-productivas`, GET/PUT/PATCH `/api/etapas-productivas/{id}` y DELETE para desactivar. Incluye las nueve etapas de referencia. |
+| RF-05 Asignación y evolución | POST `/api/unidades-productivas` asocia una etapa a una superficie ya sembrada. PATCH `/api/unidades-productivas/{id}/etapa` cambia la etapa de esa superficie dentro de su sección. Para una sección uniforme se usa una unidad; para siembras distintas se gestionan unidades independientes. GET de etapa actual e historial existe tanto en unidades como en secciones. GET `/api/etapas-productivas/{id}/secciones` consulta secciones por etapa. Cada historial conserva sección, etapa, inicio, fin, observaciones y estado. |
+| RF-06 Consolidación | GET de resumen por finca, reportes por lote y sección; `/api/reportes/resumen-general` devuelve totales preparados, sembrados, sin preparar y disponibles. `/api/reportes/produccion-por-etapa` devuelve cantidad de secciones distintas y hectáreas por etapa. |
+| Seguridad | JWT por login; `AuthenticateToken` verifica identidad y devuelve 401. `Role` autoriza ADMIN/OPERADOR/CONSULTA y devuelve 403. Las rutas que modifican datos requieren ambos controles. Login por IP y rutas de negocio por usuario tienen límites y respuesta 429 con `Retry-After`. |
+| Pruebas de calidad | `AgricolaTest` verifica reglas agrícolas, CRUD, historial, rollback real ante fallo de escritura, agregados, precisión decimal, autenticación, roles, expiración y límites. `BrunoCollectionTest` ejecuta en orden los ejemplos de Bruno y verifica sus respuestas contra Laravel. |
+
+Los ejemplos de endpoints del enunciado están presentes en `routes/api.php`: creación y consulta de fincas, resumen de finca, creación de lote en finca, secciones de lote, creación de sección, PATCH y GET de áreas, creación de etapa y unidad, cambio de etapa, historial y los dos reportes consolidados. Los endpoints adicionales completan las operaciones CRUD y consultas de los RF.
+
+## Entregables y evaluación
+
+| Entregable solicitado | Ubicación |
+|---|---|
+| Código fuente completo | `app`, `routes`, `bootstrap`, `config`, `public`, `artisan`, `composer.json` y `composer.lock` |
+| Mecanismo de creación de base | `database/migrations`, `database/seeders/DatabaseSeeder.php`, `database/demo.json`; comando `php artisan migrate --seed` |
+| Diagrama entidad relación | `docs/diagrama_er.md`, con las siete entidades, claves y relaciones |
+| Documentación de endpoints | `docs/DOCUMENTACION_ENDPOINTS.md`, con métodos, rutas, permisos, cuerpos y respuestas |
+| Colección HTTP | Carpeta `bruno`, entorno Local y solicitudes de autenticación, módulos y seguridad |
+| Documento técnico | Este documento; arquitectura, decisiones, validaciones e historial |
+
+La rúbrica asigna 30 puntos al código, 10 al diagrama, 5 a endpoints, 2.5 a la colección, 2.5 al documento técnico y 50 a la defensa. Estos archivos permiten revisar la entrega técnica. La nota de defensa depende de la demostración y explicación del estudiante. La guía `GUIA_ESTUDIO_DEFENSA_LARAVEL.docx` sirve para prepararla y no reemplaza un entregable técnico.

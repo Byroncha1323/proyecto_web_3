@@ -20,7 +20,7 @@ En las tablas, **Todos** significa ADMIN, OPERADOR y CONSULTA; **Gestión** sign
 Ejemplo de error sin autenticación (`401`):
 
 ```json
-{"ok":false,"error":{"code":"UNAUTHENTICATED","message":"Acceso no autenticado. Debe proporcionar un token Bearer válido en el encabezado Authorization."}}
+{"ok":false,"error":{"code":"UNAUTHENTICATED","message":"Se requiere un token Bearer."}}
 ```
 
 Otros errores usan la misma estructura `error.code` y `error.message`; pueden incluir `details`. `403` usa `FORBIDDEN`; `429` usa `RATE_LIMIT_EXCEEDED` o `AUTH_RATE_LIMIT_EXCEEDED`.
@@ -130,7 +130,7 @@ Respuesta `200`:
 ```json
 {
   "ok": true,
-  "message": "Distribución de áreas actualizada correctamente.",
+  "message": "Operación realizada correctamente.",
   "data": {
     "seccion_id": 5,
     "codigo": "SEC-DEMO",
@@ -217,4 +217,4 @@ Se cuentan secciones distintas dentro de cada etapa y se suma la superficie de l
 
 ## Prueba reproducible
 
-Seguir el flujo del [README](../README.md): iniciar, login, crear sección, distribuir áreas, crear unidad, cambiar etapa, consultar historial y reportes. La carpeta `bruno` contiene solicitudes para estos recursos y casos de seguridad. `npm test` verifica la API con datos aislados.
+Seguir el flujo del [README](../README.md): iniciar, login, crear sección, distribuir áreas, crear unidad, cambiar etapa, consultar historial y reportes. La carpeta `bruno` contiene solicitudes para estos recursos y casos de seguridad. `php artisan test` verifica la API con datos aislados.
